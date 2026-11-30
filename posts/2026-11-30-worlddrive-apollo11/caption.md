@@ -1,6 +1,6 @@
 # Draft: Reel · World Drive history #1 · Apollo 11
 File: posts/2026-11-30-worlddrive-apollo11/reel.mp4 (1080x1920, 26.5s, -14 LUFS)
-Account: TBD (World Drive account, not @printyours.ca)
+Account: @printyours.ca (may be renamed to World Drive)
 Voice: ElevenLabs "Liam" (eleven_v4) · Music: "Weightless Pulse" (Neptune / World Drive radio)
 Footage: World Drive, Tranquility Base, recorded with tools/worlddrive/record.cjs (?film=1)
 Status: DRAFT, not posted
