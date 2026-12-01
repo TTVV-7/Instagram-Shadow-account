@@ -1,9 +1,9 @@
-# Draft: Reel · World Drive history #1 · Apollo 11
+# Reel · World Drive history #1 · Apollo 11
 File: posts/2026-11-30-worlddrive-apollo11/reel.mp4 (1080x1920, 26.5s, -14 LUFS)
 Account: @printyours.ca (may be renamed to World Drive)
 Voice: ElevenLabs "Liam" (eleven_v4) · Music: "Weightless Pulse" (Neptune / World Drive radio)
 Footage: World Drive, Tranquility Base, recorded with tools/worlddrive/record.cjs (?film=1)
-Status: DRAFT, not posted
+Status: POSTED 2026-12-01 · https://www.instagram.com/reel/DgZJE9wsiCX/ (v2 rover cut; AI label not set)
 
 ## Voiceover script
 This is the exact spot where Apollo 11 landed. July 20th, 1969. In the final minutes, Neil Armstrong
