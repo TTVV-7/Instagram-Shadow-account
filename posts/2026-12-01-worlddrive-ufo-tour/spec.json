@@ -1,0 +1,11 @@
+{
+  "cuts": [
+    {"clip": 0, "start": 1.4, "seconds": 2.8, "caption": "A UFO. IN MONACO."},
+    {"clip": 3, "start": 2.0, "seconds": 2.6, "caption": "VEGAS."},
+    {"clip": 4, "start": 2.8, "seconds": 3.0, "caption": "TOKYO."}
+  ],
+  "voiceover": "posts/2026-12-01-worlddrive-ufo-tour/voiceover.mp3",
+  "music_seed": 31,
+  "end_seconds": 2.5,
+  "tagline": "Drive a UFO anywhere."
+}
