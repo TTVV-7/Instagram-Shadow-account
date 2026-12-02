@@ -1,6 +1,6 @@
 # World Drive: UFO tour (Monaco, Vegas, Tokyo)
 
-Status: READY (posting automatically, Dec 1)
+Status: POSTED 2026-12-01 — https://www.instagram.com/reel/DgbjkvRol8R/
 
 ## Caption
 There's a UFO in my game 🛸 It flips over Monaco, climbs a hotel on the Vegas Strip and spins 540° above Shibuya Crossing. Nobody has called the cops yet.
