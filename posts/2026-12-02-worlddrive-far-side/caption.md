@@ -1,6 +1,6 @@
 # 2026-12-02 · World Drive: Sydney, then the far side of the Moon
 
-Status: DRAFT (posting)
+Status: POSTED 2026-12-02 https://www.instagram.com/reel/DgeM6IGBzGA/
 
 ## Caption
 So I flew a UFO across the Sydney Harbour Bridge… then left Earth 🛸🌑
