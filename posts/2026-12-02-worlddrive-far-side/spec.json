@@ -1,0 +1,11 @@
+{
+  "voiceover": "posts/2026-12-02-worlddrive-far-side/voiceover.mp3",
+  "music_seed": 21,
+  "end_seconds": 2.5,
+  "tagline": "Earth, then the far side of the Moon.",
+  "cuts": [
+    {"dir": "~/earth-bank/2026-12-01", "clip": 1, "start": 0.7, "seconds": 3.6, "caption": "IN A FLYING SAUCER."},
+    {"clip": 0, "start": 1.6, "seconds": 4.3, "caption": "THEN I LEFT EARTH."},
+    {"clip": 1, "start": 1.3, "seconds": 4.0, "caption": "THE FAR SIDE."}
+  ]
+}

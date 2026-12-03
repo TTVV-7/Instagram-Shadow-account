@@ -1,0 +1,30 @@
+{
+	"fps": 30,
+	"size": [
+		540,
+		960
+	],
+	"clips": [
+		{
+			"spot": "moon-shackleton",
+			"ride": "sports-coupe",
+			"place": "Shackleton crater rim",
+			"frames": 180,
+			"credit": "Moon: NASA LRO (LROC, LOLA)"
+		},
+		{
+			"spot": "moon-change-4",
+			"ride": "sports-coupe",
+			"place": "Von Kármán crater",
+			"frames": 180,
+			"credit": "Moon: NASA LRO (LROC, LOLA)"
+		},
+		{
+			"spot": "moon-tsiolkovskiy",
+			"ride": "sports-coupe",
+			"place": "Tsiolkovskiy crater",
+			"frames": 180,
+			"credit": "Moon: NASA LRO (LROC, LOLA)"
+		}
+	]
+}
