@@ -1,0 +1,23 @@
+{
+	"fps": 30,
+	"size": [
+		540,
+		960
+	],
+	"clips": [
+		{
+			"spot": "mars-arsia-mons",
+			"ride": "rocket-dragster",
+			"place": "Arsia Mons",
+			"frames": 180,
+			"credit": ""
+		},
+		{
+			"spot": "mars-hellas",
+			"ride": "rocket-dragster",
+			"place": "Hellas Planitia",
+			"frames": 180,
+			"credit": ""
+		}
+	]
+}

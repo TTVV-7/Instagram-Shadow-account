@@ -1,0 +1,11 @@
+{
+  "voiceover": "posts/2026-12-03-worlddrive-mars-dragster/voiceover.mp3",
+  "music_seed": 33,
+  "end_seconds": 2.5,
+  "tagline": "Paris, then a volcano on Mars.",
+  "cuts": [
+    {"dir": "~/earth-bank/2026-12-01", "clip": 2, "start": 3.0, "seconds": 3.0, "caption": "IN A UFO."},
+    {"clip": 0, "start": 1.8, "seconds": 4.0, "caption": "THEN MARS."},
+    {"clip": 1, "start": 2.2, "seconds": 3.8, "caption": "NO TRAFFIC."}
+  ]
+}
