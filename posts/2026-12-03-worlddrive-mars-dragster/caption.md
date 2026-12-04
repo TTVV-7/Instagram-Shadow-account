@@ -1,6 +1,6 @@
 # 2026-12-03 · World Drive: Arc de Triomphe, then a rocket dragster on Mars
 
-Status: DRAFT (posting)
+Status: DRAFT: vidIQ refused to publish on 2026-12-03 ("Instagram account is not connected to this user"); the @printyours.ca connection in vidIQ needs reconnecting, then post this reel.mp4
 
 ## Caption
 So I flipped a UFO at the Arc de Triomphe… then took a rocket dragster to Mars 🛸🚀
