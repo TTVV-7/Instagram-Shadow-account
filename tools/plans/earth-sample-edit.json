@@ -1,0 +1,8 @@
+{ "hook": "I made a game where you can drive anywhere on Earth.", "hook_seconds": 3.5,
+  "cuts": [
+    { "clip": 0, "caption": "Golden Gate Bridge" },
+    { "clip": 1, "caption": "Golden Gate Bridge" },
+    { "clip": 2, "start": 0.5, "seconds": 4, "caption": "Golden Gate Bridge" },
+    { "clip": 3, "caption": "Manhattan" },
+    { "clip": 4, "start": 0.5, "seconds": 4, "caption": "Manhattan" } ],
+  "fade": 0.4, "music_seed": 7, "end_seconds": 2.5, "tagline": "Comment a place. I'll drive it." }
