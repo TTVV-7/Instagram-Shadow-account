@@ -113,4 +113,4 @@ Never repeat a place; log each one below. Ideas by series:
 | 2026-11-23 | Earth (bank) | Golden Gate, Monaco, Shibuya, Arc de Triomphe (all monster-truck, Earth bank 2026-11-23) — what's new: trick mode; first Earth-opener Reel | https://www.instagram.com/reel/DgH57ypBv7m/ |
 | 2026-12-01 | Earth (bank) | Monaco, Las Vegas Strip, Shibuya (all flying-saucer, Earth bank 2026-12-01) — ride showcase: UFO tour | https://www.instagram.com/reel/DgbjkvRol8R/ |
 | 2026-12-02 | Earth (bank) + Moon | Sydney Harbour Bridge (flying-saucer, Earth bank 2026-12-01), Shackleton crater rim, Von Kármán crater / far side (sports-coupe) — space day: Sydney, then the far side | https://www.instagram.com/reel/DgeM6IGBzGA/ |
-| 2026-12-03 | Earth (bank) + Mars | Arc de Triomphe (flying-saucer, Earth bank 2026-12-01), Arsia Mons, Hellas Planitia (rocket-dragster) — DRAFT, not posted: vidIQ lost the Instagram connection | — |
+| 2026-12-09 | Earth (bank) + Mars | Arc de Triomphe (flying-saucer, Earth bank 2026-12-01), Arsia Mons, Hellas Planitia (rocket-dragster) — made Dec 3, posted Dec 9 after vidIQ reconnected | https://www.instagram.com/reel/DgwHmHMtLbT/ |
