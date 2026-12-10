@@ -1,0 +1,108 @@
+{
+ "size": [
+  1080,
+  1920
+ ],
+ "category": "cities",
+ "places": [
+  {
+   "spot": "manhattan",
+   "ride": "muscle-car",
+   "settle": 20,
+   "shots": [
+    {
+     "kind": "orbit",
+     "seconds": 4,
+     "hideRide": true,
+     "radius": 300,
+     "height": 160,
+     "degPerSec": 5,
+     "lookUp": 25,
+     "settle": 4
+    },
+    {
+     "kind": "crane",
+     "seconds": 4,
+     "drive": "cruise",
+     "fromBack": 180,
+     "fromHeight": 90,
+     "toBack": 12,
+     "toHeight": 4,
+     "settle": 2
+    },
+    {
+     "kind": "chase",
+     "seconds": 5,
+     "drive": "cruise",
+     "settle": 1
+    }
+   ]
+  },
+  {
+   "spot": "shibuya",
+   "ride": "neon-racer",
+   "settle": 20,
+   "shots": [
+    {
+     "kind": "orbit",
+     "seconds": 4,
+     "hideRide": true,
+     "radius": 300,
+     "height": 160,
+     "degPerSec": 5,
+     "lookUp": 25,
+     "settle": 4
+    },
+    {
+     "kind": "crane",
+     "seconds": 4,
+     "drive": "cruise",
+     "fromBack": 180,
+     "fromHeight": 90,
+     "toBack": 12,
+     "toHeight": 4,
+     "settle": 2
+    },
+    {
+     "kind": "chase",
+     "seconds": 5,
+     "drive": "cruise",
+     "settle": 1
+    }
+   ]
+  },
+  {
+   "spot": "vegas",
+   "ride": "night-cruiser",
+   "settle": 20,
+   "shots": [
+    {
+     "kind": "orbit",
+     "seconds": 4,
+     "hideRide": true,
+     "radius": 300,
+     "height": 160,
+     "degPerSec": 5,
+     "lookUp": 25,
+     "settle": 4
+    },
+    {
+     "kind": "crane",
+     "seconds": 4,
+     "drive": "cruise",
+     "fromBack": 180,
+     "fromHeight": 90,
+     "toBack": 12,
+     "toHeight": 4,
+     "settle": 2
+    },
+    {
+     "kind": "chase",
+     "seconds": 5,
+     "drive": "cruise",
+     "settle": 1
+    }
+   ]
+  }
+ ]
+}
