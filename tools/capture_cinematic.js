@@ -65,17 +65,30 @@ const KEYS = [ 'w', 'a', 'd', 'Shift', 'Space' ];
 
 		// Calm driving: walls slide the ride along (no trick bounces).
 		try { localStorage.setItem( 'world-drive.tricks', 'off' ); } catch {}
-		const r = window.name.startsWith( 'ride:' ) ? window.name.slice( 5 ) : '';
+		const r = window.name.startsWith( 'ride:' ) ? window.name.slice( 5 ).split( '|' )[ 0 ] : '';
 		if ( r ) try { localStorage.setItem( 'world-drive.vehicle', r ); } catch {}
+		// A place's weather (plan's "weather"): the dev server's seam for a supporter, Live weather on.
+		if ( window.name.includes( '|weather' ) ) {
+
+			window.worldDriveWeatherTest = { supporter: true };
+			try { localStorage.setItem( 'world-drive.weather', 'on' ); localStorage.setItem( 'world-drive.weather-effects', 'on' ); } catch {}
+
+		}
 
 	} );
+	// The dev server has no Worker: /api/weather answers with the place's weather, or nothing (204).
+	let weatherNow = null;
+	await page.route( '**/api/weather*', route => weatherNow
+		? route.fulfill( { status: 200, contentType: 'application/json', body: JSON.stringify( { ...weatherNow, until: Date.now() + 3600e3 } ) } )
+		: route.fulfill( { status: 204, body: '' } ) );
 	const clips = [];
 	let n = 0;
 	const t0 = Date.now();
 	for ( const place of plan.places ) {
 
 		await page.goto( 'about:blank' );
-		await page.evaluate( v => { window.name = v ? `ride:${ v }` : ''; }, place.ride ?? '' );
+		weatherNow = place.weather ?? null;
+		await page.evaluate( v => { window.name = v; }, `${ place.ride ? `ride:${ place.ride }` : '' }${ place.weather ? '|weather' : '' }` );
 		await page.goto( url( place.spot ), { waitUntil: 'load', timeout: 90000 } );
 		const drive = page.getByRole( 'button', { name: 'Drive here' } );
 		await drive.waitFor( { timeout: 180000 } );

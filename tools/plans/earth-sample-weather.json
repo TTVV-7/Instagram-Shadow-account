@@ -1,0 +1,84 @@
+{
+ "size": [
+  1080,
+  1920
+ ],
+ "places": [
+  {
+   "spot": "golden-gate",
+   "ride": "hypercar",
+   "settle": 20,
+   "weather": {
+    "kind": "rain",
+    "strength": "light",
+    "temp": 12,
+    "text": "light rain",
+    "wind": 5,
+    "windFrom": 270,
+    "cloud": 0.85,
+    "visibility": 10000
+   },
+   "shots": [
+    {
+     "kind": "orbit",
+     "seconds": 4,
+     "hideRide": true,
+     "radius": 320,
+     "height": 170,
+     "degPerSec": 5,
+     "lookUp": 20,
+     "settle": 6
+    },
+    {
+     "kind": "crane",
+     "seconds": 4,
+     "drive": "cruise",
+     "fromBack": 180,
+     "fromHeight": 90,
+     "toBack": 12,
+     "toHeight": 4,
+     "settle": 2
+    },
+    {
+     "kind": "chase",
+     "seconds": 5,
+     "drive": "cruise",
+     "settle": 1
+    }
+   ]
+  },
+  {
+   "spot": "manhattan",
+   "ride": "muscle-car",
+   "settle": 20,
+   "weather": {
+    "kind": "snow",
+    "strength": "light",
+    "temp": -1,
+    "text": "light snow",
+    "wind": 3,
+    "windFrom": 300,
+    "cloud": 0.9,
+    "visibility": 10000
+   },
+   "shots": [
+    {
+     "kind": "orbit",
+     "seconds": 4,
+     "hideRide": true,
+     "radius": 380,
+     "height": 330,
+     "degPerSec": 6,
+     "lookUp": 15,
+     "settle": 6
+    },
+    {
+     "kind": "chase",
+     "seconds": 5,
+     "drive": "cruise",
+     "settle": 1
+    }
+   ]
+  }
+ ]
+}
