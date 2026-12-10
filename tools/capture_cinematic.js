@@ -1,7 +1,7 @@
 // Records CINEMATIC World Drive footage for Reels: planned, smooth camera shots instead of the stunt
 // montage's wild driving (tools/capture_montage.js). Each place is a list of shots; each shot is a
 // camera move from World Drive's dev capture hook (worldDriveCapture.shot: orbit, crane, chase,
-// flyby) and a calm way of driving (park, cruise, boost, fly). A take where the ride hits
+// flyby) and a calm way of driving (park, cruise, roll, boost, fly). A take where the ride hits
 // something (a sudden loss of speed on the ground) ends there, and the shot keeps what came before.
 //
 // Needs World Drive's dev server (Neptune-digital-twin, a branch with the capture hook and its
@@ -14,7 +14,7 @@
 //   { "kind": "crane", "seconds": 3.5, "drive": "cruise", "fromBack": 160, "fromHeight": 80 },
 //   { "kind": "chase", "seconds": 4, "drive": "fly" } ] } ] }
 // Shot options are worldDriveCapture.shot's (src/drive-app/main.js, captureShot). drive: park
-// (no keys), cruise (W), boost (W + Shift), fly (F into a plane, a steady climb, a long gentle bank).
+// (no keys), cruise (W), roll (W on and off: a gentle pace, for the Moon), boost (W + Shift), fly (F into a plane, a steady climb, a long gentle bank).
 // GPU=1 uses the machine's GPU (a Mac); otherwise SwiftShader, software (a cloud container).
 // Writes <outDir>/clip-<n>/%05d.jpg (30 fps) and <outDir>/montage.json (clips in order, with seconds).
 
@@ -45,6 +45,8 @@ function driving( kind, frames ) {
 	const at = t => Math.round( t * frames );
 	const tap = ( f, key ) => [ [ f, 'down', key ], [ f + 2, 'up', key ] ];
 	if ( kind === 'cruise' ) return [ [ 0, 'down', 'w' ] ];
+	// roll: W on and off (8 of every 20 frames) for a steady, gentle pace (low gravity, bumpy ground).
+	if ( kind === 'roll' ) return Array.from( { length: Math.ceil( frames / 20 ) }, ( _, i ) => [ [ i * 20, 'down', 'w' ], [ i * 20 + 8, 'up', 'w' ] ] ).flat();
 	if ( kind === 'boost' ) return [ [ 0, 'down', 'w' ], [ at( 0.15 ), 'down', 'Shift' ] ];
 	if ( kind === 'fly' ) return [ [ 0, 'down', 'w' ], [ 0, 'down', 'Shift' ], ...tap( 2, 'f' ), [ at( 0.1 ), 'down', 'Space' ], [ at( 0.45 ), 'up', 'Space' ], [ at( 0.55 ), 'down', 'd' ], [ at( 0.95 ), 'up', 'd' ] ];
 	return [];

@@ -6,8 +6,8 @@
  "category": "space",
  "places": [
   {
-   "spot": "moon-apollo-11",
-   "ride": "monster-truck",
+   "spot": "moon-tycho",
+   "ride": "dune-buggy",
    "settle": 20,
    "shots": [
     {
@@ -23,7 +23,7 @@
     {
      "kind": "crane",
      "seconds": 4,
-     "drive": "cruise",
+     "drive": "roll",
      "fromBack": 180,
      "fromHeight": 90,
      "toBack": 12,
@@ -33,7 +33,7 @@
     {
      "kind": "chase",
      "seconds": 5,
-     "drive": "cruise",
+     "drive": "roll",
      "settle": 1
     }
    ]
