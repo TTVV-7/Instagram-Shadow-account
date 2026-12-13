@@ -1,0 +1,16 @@
+{ "size": [1080, 1920], "at": "37.680,-122.515", "heading": 299, "name": "Pacifica", "daylight": "2026-12-13T00:30:00Z", "ride": "muscle-car", "waves": "extreme",
+  "hex": "899121", "settle": 15,
+  "shots": [
+    { "name": "wing", "wait": 8, "seconds": 3.5, "settle": 10, "follow": { "offset": [ -50, -40, -8 ] },
+      "camera": { "kind": "rig", "from": [ 6, -9, 1.5 ], "to": [ -6, -12, 3 ], "look": [ 60, 40, 8 ], "lookFrom": [ 60, 46, 6 ], "seconds": 3.5 } },
+    { "name": "reveal", "wait": 20, "seconds": 3, "settle": 10,
+      "camera": { "kind": "rig", "from": [ -16, -12, 3 ], "to": [ -45, -28, 12 ], "look": [ 60, 22, 8 ], "seconds": 3 } },
+    { "name": "coast", "wait": 72, "seconds": 3, "settle": 12,
+      "camera": { "kind": "rig", "from": [ -140, -20, 35 ], "to": [ -120, -50, 30 ], "look": [ 400, 60, -40 ], "seconds": 3 } },
+    { "name": "dive", "wait": 120, "seconds": 3, "settle": 8, "tilesEvery": 3, "follow": { "offset": [ -50, -40, -8 ], "to": [ -400, -40, -985 ], "seconds": 3 },
+      "camera": { "kind": "rig", "from": [ -16, 0, 6 ], "look": [ 60, 0, -25 ] } },
+    { "name": "skim", "wait": 140, "seconds": 3.5, "settle": 12, "follow": { "offset": [ -2200, 0, 0 ], "above": 14 },
+      "camera": { "kind": "rig", "from": [ -14, 0, 2 ], "to": [ -18, -4, 3 ], "look": [ 60, 0, 26 ], "seconds": 3.5 } },
+    { "name": "flyby", "wait": 145, "seconds": 2.5, "settle": 8,
+      "camera": { "kind": "flyby", "forward": 90, "side": 12, "height": 2, "lookUp": 1 } }
+  ] }
