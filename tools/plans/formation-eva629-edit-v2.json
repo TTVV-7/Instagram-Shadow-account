@@ -1,0 +1,6 @@
+{ "cuts": [
+    { "clip": 6, "start": 0, "seconds": 6.55, "top": "That's a", "big": "real flight", "small": "EVA Air 629 · where it really flew", "zoom": 1.08 },
+    { "clip": 4, "start": 0, "seconds": 3.0, "top": "Waves from", "big": "real ocean data", "small": "Extreme waves mode", "whoosh": true, "zoom": 1.05 },
+    { "clip": 7, "start": 0, "seconds": 2.9, "top": "Every road is", "big": "the real world", "small": "Golden Gate Bridge", "zoom": 1.05 } ],
+  "voiceover": "<path to the ElevenLabs mp3>", "voice_delay": 0.15,
+  "music_seed": 11, "end_seconds": 4.0, "tagline": "Real planes. Real waves. Real world." }

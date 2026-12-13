@@ -141,8 +141,15 @@ def main():
         f.setnchannels(1); f.setsampwidth(2); f.setframerate(sr)
         f.writeframes((np.clip(fx * 0.8, -1, 1) * 32767).astype(np.int16).tobytes())
     fade = f"afade=t=in:d=0.3,afade=t=out:st={seconds - 1.5:.2f}:d=1.5"
-    graph = f"[1:a]volume=0.55,{fade}[m];[2:a]volume=0.9[w];[m][w]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", wav, "-i", fxwav, "-filter_complex", graph,
+    voice = spec.get("voiceover")
+    inputs = ["-i", silent, "-i", wav, "-i", fxwav] + (["-i", voice] if voice else [])
+    if voice:
+        ms = int(spec.get("voice_delay", 0.2) * 1000)
+        graph = (f"[1:a]volume=0.22,{fade}[m];[2:a]volume=0.5[w];[3:a]adelay={ms}|{ms},loudnorm=I=-15:TP=-2[v];"
+                 f"[m][w][v]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+    else:
+        graph = f"[1:a]volume=0.55,{fade}[m];[2:a]volume=0.9[w];[m][w]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
+    subprocess.run(["ffmpeg", "-v", "error", "-y"] + inputs + ["-filter_complex", graph,
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest", OUT], check=True)
     for f in (wav, fxwav, silent):
         os.remove(f)
