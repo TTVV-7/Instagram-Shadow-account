@@ -1,0 +1,6 @@
+{ "cuts": [
+    { "clip": 1, "start": 0, "seconds": 2.6, "top": "Flying next to a", "big": "real airliner", "small": "EVA Air 629 · its real flight path", "zoom": 1.05 },
+    { "clip": 0, "start": 1.0, "seconds": 2.4, "top": "...in a game you play", "big": "in your browser", "small": "Real planes from ADS-B flight data", "zoom": 1.06 },
+    { "clip": 3, "start": 0, "seconds": 3.0, "top": "Then dive to the", "big": "Pacific", "whoosh": true, "zoom": 1.08 },
+    { "clip": 4, "start": 0, "seconds": 3.5, "top": "Live ocean waves", "big": "Extreme mode", "small": "Over San Francisco's coast · World Drive", "zoom": 1.05 } ],
+  "music_seed": 11, "end_seconds": 2.5, "tagline": "Fly anywhere. Even beside real planes." }
