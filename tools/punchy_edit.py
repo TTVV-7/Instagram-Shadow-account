@@ -9,6 +9,7 @@ Reuses cinematic_edit.py's look (Space Grotesk, gold accent, end card) and make_
 """
 import json, os, subprocess, sys, wave
 import numpy as np
+from end_card import end_card_frames
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 FONTS, CAP, SPEC, OUT = sys.argv[1:5]
@@ -51,23 +52,6 @@ def caption(cut):
     return shadowed(paint)
 
 
-def end_card(last):
-    bg = last.filter(ImageFilter.GaussianBlur(28)).convert("RGBA")
-    bg.alpha_composite(Image.new("RGBA", (W, H), (*BG, 185)))
-    d = ImageDraw.Draw(bg)
-    y = H // 2 - 260
-    d.text((W // 2, y), "WORLD DRIVE", font=font(120, 700), fill=ACCENT, anchor="mm")
-    y += 120
-    d.text((W // 2, y), spec.get("tagline", "Drive anywhere on Earth."), font=font(52, 600), fill=TEXT, anchor="mm")
-    y += 130
-    pill_f = font(60, 700)
-    label = "worlddrive.app"
-    tw = d.textlength(label, font=pill_f)
-    d.rounded_rectangle((W // 2 - tw / 2 - 48, y - 54, W // 2 + tw / 2 + 48, y + 54), 54, fill=ACCENT)
-    d.text((W // 2, y), label, font=pill_f, fill=BG, anchor="mm")
-    y += 110
-    d.text((W // 2, y), "Free · in your browser", font=font(44, 500), fill=(225, 225, 225), anchor="mm")
-    return bg.convert("RGB")
 
 
 def zoomed(img, z):
@@ -118,9 +102,8 @@ def main():
             last = frame.convert("RGB")
             enc.stdin.write(last.tobytes())
             total += 1
-    card = end_card(last)
-    for i in range(int(spec.get("end_seconds", 2.5) * FPS)):
-        enc.stdin.write(Image.blend(last, card, min(1.0, i / 8)).tobytes())
+    for frame in end_card_frames(last, spec, font, max(3.5, spec.get("end_seconds", 3.5))):
+        enc.stdin.write(frame.tobytes())
         total += 1
     enc.stdin.close()
     enc.wait()
