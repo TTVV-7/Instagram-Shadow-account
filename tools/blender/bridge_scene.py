@@ -20,6 +20,12 @@ args = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 FR = int(args[0]) if args else 90
 MODE = args[1] if len(args) > 1 else 'anim'   # anim | one | many
 RES = float(args[2]) if len(args) > 2 else 0.5
+import bpy, bmesh, math, sys, mathutils
+from mathutils import Vector
+args = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+FR = int(args[0]) if args else 90
+MODE = args[1] if len(args) > 1 else 'anim'   # anim | one | many
+RES = float(args[2]) if len(args) > 2 else 0.5
 SPP = int(args[3]) if len(args) > 3 else 24
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
