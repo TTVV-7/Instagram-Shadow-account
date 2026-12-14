@@ -1,0 +1,48 @@
+{
+ "cuts": [
+  {
+   "clip": 0,
+   "start": 0,
+   "seconds": 6.5,
+   "top": "That's the real",
+   "big": "Golden Gate",
+   "small": "Flying course \u00b7 17 hoops",
+   "zoom": 1.06
+  },
+  {
+   "clip": 1,
+   "start": 2.3,
+   "seconds": 1.7,
+   "top": "Under it",
+   "big": "twice",
+   "small": "The real San Francisco Bay",
+   "whoosh": true,
+   "zoom": 1.04
+  },
+  {
+   "clip": 2,
+   "start": 0,
+   "seconds": 5.0,
+   "top": "Top 10 every week",
+   "big": "win coins",
+   "small": "Round Alcatraz \u00b7 can you beat it?",
+   "whoosh": true,
+   "zoom": 1.0
+  }
+ ],
+ "voiceover": "<path to the ElevenLabs mp3>",
+ "voice_delay": 0.15,
+ "music_seed": 17,
+ "end_seconds": 3.6,
+ "tagline": "Fly under the real Golden Gate.",
+ "end_cards": [
+  "golden-gate",
+  "plane",
+  "moon-city"
+ ],
+ "end_labels": [
+  "Real Earth",
+  "Flying courses",
+  "The Moon"
+ ]
+}

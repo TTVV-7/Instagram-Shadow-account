@@ -1,0 +1,62 @@
+{
+ "size": [
+  1080,
+  1920
+ ],
+ "course": "golden-gate",
+ "daylight": "2026-12-13T21:30:00Z",
+ "settle": 25,
+ "ui": "hud",
+ "kmh": 300,
+ "turn": 35,
+ "shots": [
+  {
+   "name": "under-the-bridge",
+   "from": 3,
+   "seconds": 7,
+   "camera": null,
+   "settle": 12
+  },
+  {
+   "name": "north-half-flyby",
+   "from": 7,
+   "seconds": 4,
+   "camera": {
+    "kind": "flyby",
+    "side": 35,
+    "height": -6,
+    "forward": 230,
+    "lookUp": 0.6
+   },
+   "settle": 12
+  },
+  {
+   "name": "alcatraz",
+   "from": 12,
+   "seconds": 5,
+   "camera": {
+    "kind": "rig",
+    "from": [
+     -25,
+     18,
+     6
+    ],
+    "to": [
+     -14,
+     9,
+     4
+    ],
+    "look": [
+     30,
+     0,
+     2
+    ],
+    "seconds": 5
+   },
+   "settle": 12
+  }
+ ],
+ "finish": {
+  "seconds": 3
+ }
+}
