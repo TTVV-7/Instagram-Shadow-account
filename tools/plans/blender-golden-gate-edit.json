@@ -1,0 +1,8 @@
+{ "cuts": [
+    { "clip": 0, "start_frame": 0, "seconds": 2.4, "top": "a hypercar", "big": "with wings", "zoom": 1.05 },
+    { "clip": 1, "start_frame": 0, "seconds": 2.0, "top": "under the", "big": "Golden Gate", "whoosh": true, "zoom": 1.06 },
+    { "clip": 2, "start_frame": 0, "seconds": 2.0, "top": "fly it", "big": "yourself", "whoosh": true, "zoom": 1.05 },
+    { "clip": 3, "start_frame": 0, "seconds": 1.1, "top": "play free at", "big": "worlddrive.app", "zoom": 1.04 } ],
+  "voiceover": "/tmp/bl/audio/vo.mp3", "voice_delay": 0.05, "grade": { "contrast": 1.06, "saturation": 1.12 },
+  "music_seed": 23, "end_seconds": 3.6, "tagline": "Fly under the real Golden Gate.",
+  "end_cards": ["golden-gate", "plane", "moon-city"], "end_labels": ["Real Earth", "Flying courses", "The Moon"] }
