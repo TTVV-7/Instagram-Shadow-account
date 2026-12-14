@@ -10,7 +10,7 @@
 // Usage: node tools/capture_course.js <outDir> <plan.json>
 // plan: { size, course: 'golden-gate', kmh, turn (deg/s), daylight (ISO time), board: [rows],
 //   ui: true (all the UI) | 'hud' (the run's HUD alone: clock and hoop count) | false (canvas only),
-//   shots: [ { name, from (the hoop index to start at: when it's next), seconds, camera (shot spec or
+//   ride (a vehicle id: the plane's body), shots: [ { name, from (the hoop index to start at: when it's next), near (m: and that close to it), fps (60 for slow motion), seconds, camera (shot spec or
 //     null for the game's own chase), settle } ], finish: { seconds } (the finish card, UI shown) }
 // Writes <outDir>/clip-<n>/%05d.jpg (30 fps) and <outDir>/montage.json.
 
@@ -42,17 +42,18 @@ const CANVAS_ONLY = `body * { visibility: hidden !important; } canvas, #attribut
 	const page = await browser.newPage( { viewport: { width: W, height: H } } );
 	page.on( 'pageerror', e => log( 'pageerror', e.message ) );
 	page.on( 'console', m => { if ( m.type() === 'error' ) log( 'console', m.text().slice( 0, 200 ) ); } );
-	await page.addInitScript( ( [ daylight ] ) => {
+	await page.addInitScript( ( [ daylight, ride ] ) => {
 
 		try {
 
 			localStorage.setItem( 'world-drive.tricks', 'off' );
 			localStorage.setItem( 'world-drive.ghost', 'off' );
+			if ( ride ) localStorage.setItem( 'world-drive.vehicle', ride );
 
 		} catch {}
 		if ( daylight ) window.worldDriveDaylightTest = { at: daylight };
 
-	}, [ plan.daylight ?? null ] );
+	}, [ plan.daylight ?? null, plan.ride ?? null ] );
 	const json = ( route, body, status = 200 ) => route.fulfill( { status, contentType: 'application/json', body: JSON.stringify( body ) } );
 	await page.route( '**/api/**', route => {
 
@@ -131,7 +132,11 @@ const CANVAS_ONLY = `body * { visibility: hidden !important; } canvas, #attribut
 	const next = () => page.evaluate( () => {
 
 		const run = window.drive.challenges.run;
-		return run ? { phase: run.phase, next: run.gates.findIndex( g => ! g.passed ), clock: run.clock, ms: run.ms } : null;
+		if ( ! run ) return null;
+		const d = window.drive.driver;
+		const next = run.gates.findIndex( g => ! g.passed );
+		const g = run.gates[ next ];
+		return { phase: run.phase, next, clock: run.clock, ms: run.ms, dist: g ? Math.hypot( g.x + d.east, g.z - d.north ) : null };
 
 	} );
 	await page.evaluate( () => window.worldDriveCapture.start() );
@@ -146,7 +151,8 @@ const CANVAS_ONLY = `body * { visibility: hidden !important; } canvas, #attribut
 		for ( let i = 0; i < 6000; i ++ ) {
 
 			const s = await next();
-			if ( s?.phase === 'racing' && s.next >= shot.from ) break;
+			// (near: and within so many m of that hoop.)
+			if ( s?.phase === 'racing' && ( s.next > shot.from || ( s.next === shot.from && ( shot.near === undefined || s.dist <= shot.near ) ) ) ) break;
 			if ( s?.phase === 'done' ) break;
 			await step( 1000 / FPS );
 			if ( i % 60 === 0 ) await page.waitForTimeout( 300 );
@@ -158,19 +164,21 @@ const CANVAS_ONLY = `body * { visibility: hidden !important; } canvas, #attribut
 		await page.evaluate( s => window.worldDriveCapture.shot( s ), shot.camera ?? null );
 		await step( 1000 / FPS );
 		await page.waitForTimeout( Number( shot.settle ?? 10 ) * 1000 );
-		const frames = Math.round( shot.seconds * FPS );
+		// fps: frames a second of game time (60: half-speed slow motion played at 30).
+		const fps = shot.fps ?? FPS;
+		const frames = Math.round( shot.seconds * fps );
 		const dir = path.join( outDir, `clip-${ n }` );
 		fs.mkdirSync( dir, { recursive: true } );
 		for ( let f = 0; f < frames; f ++ ) {
 
-			await step( 1000 / FPS );
+			await step( 1000 / fps );
 			if ( shot.tilesEvery && f % shot.tilesEvery === 0 ) await page.waitForTimeout( 400 );
 			await page.screenshot( { path: path.join( dir, `${ String( f ).padStart( 5, '0' ) }.jpg` ), quality: 92, timeout: 60000 } );
 
 		}
 
 		const credit = await page.evaluate( () => window.worldDriveCapture.credit() );
-		clips.push( { name: shot.name, frames, seconds: frames / FPS, credit } );
+		clips.push( { name: shot.name, frames, fps, seconds: frames / fps, credit } );
 		log( `${ shot.name }: ${ frames } frames, then`, JSON.stringify( await next() ) );
 		n ++;
 

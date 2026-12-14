@@ -62,6 +62,19 @@ def zoomed(img, z):
     return img.resize((W, H), Image.LANCZOS, box=(x, y, x + w, y + h))
 
 
+def graded(img):
+    # spec "grade": { "saturation", "contrast", "brightness" } (1 = as recorded): software-rendered
+    # captures come out flat.
+    g = spec.get("grade")
+    if not g:
+        return img
+    from PIL import ImageEnhance
+    for key, cls in (("contrast", ImageEnhance.Contrast), ("saturation", ImageEnhance.Color), ("brightness", ImageEnhance.Brightness)):
+        if g.get(key, 1) != 1:
+            img = cls(img).enhance(g[key])
+    return img
+
+
 def whoosh(sr, seconds, rng):
     n = int(sr * seconds)
     noise = rng.standard_normal(n)
@@ -86,15 +99,18 @@ def main():
     for cut in spec["cuts"]:
         d = os.path.join(CAP, f"clip-{cut['clip']}")
         names = sorted(f for f in os.listdir(d) if f.endswith(".jpg"))
-        start = int(cut.get("start", 0) * FPS)
-        n = int(cut["seconds"] * FPS) if cut.get("seconds") else len(names) - start
-        paths = [os.path.join(d, x) for x in names[start:start + n]]
+        # stride: every nth frame (a 60 fps capture: 2 plays at normal speed, 1 in half-speed slow motion);
+        # start in output seconds at that stride, or start_frame; seconds of output.
+        stride = int(cut.get("stride", 1))
+        start = int(cut["start_frame"]) if "start_frame" in cut else int(cut.get("start", 0) * FPS * stride)
+        n = int(cut["seconds"] * FPS) if cut.get("seconds") else (len(names) - start) // stride
+        paths = [os.path.join(d, x) for x in names[start:start + n * stride:stride]]
         if cut.get("whoosh"):
             hits.append(total / FPS)
         label = caption(cut)
         z1 = cut.get("zoom", 1.05)
         for j, p in enumerate(paths):
-            img = zoomed(Image.open(p).convert("RGB").resize((W, H), Image.LANCZOS), 1 + (z1 - 1) * j / max(1, len(paths) - 1))
+            img = zoomed(graded(Image.open(p).convert("RGB").resize((W, H), Image.LANCZOS)), 1 + (z1 - 1) * j / max(1, len(paths) - 1))
             frame = img.convert("RGBA")
             # Captions pop in over 4 frames.
             a = min(1.0, (j + 1) / 4)
