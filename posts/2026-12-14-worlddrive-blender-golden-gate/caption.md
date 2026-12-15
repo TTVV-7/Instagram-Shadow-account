@@ -1,6 +1,6 @@
 # 2026-12-14 · World Drive: hypercar with wings under the Golden Gate (Blender render)
 
-Status: APPROVED by Tom (Dec 14, 9:25 PM Vancouver), posting
+Status: POSTED Dec 14, 9:33 PM Vancouver: Instagram https://www.instagram.com/reel/Dg9Kr1qJPMh/ ; YouTube Short https://www.youtube.com/watch?v=C8a-WhBNlw0 (public at 12:00 AM Dec 15 Vancouver)
 
 ## Caption
 A hypercar. With WINGS. Under the Golden Gate at sunset. 🌉✈️
