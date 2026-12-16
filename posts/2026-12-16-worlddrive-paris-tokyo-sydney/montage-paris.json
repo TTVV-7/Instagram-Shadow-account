@@ -1,0 +1,16 @@
+{
+	"fps": 30,
+	"size": [
+		540,
+		960
+	],
+	"clips": [
+		{
+			"spot": "custom",
+			"ride": null,
+			"place": "Arc de Triomphe",
+			"frames": 210,
+			"credit": "Google; Airbus; Vexcel Imaging US, Inc."
+		}
+	]
+}

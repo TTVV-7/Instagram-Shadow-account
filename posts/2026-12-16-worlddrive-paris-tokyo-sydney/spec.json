@@ -1,0 +1,13 @@
+{
+  "cuts": [
+    {"clip": 0, "start": 0.3, "seconds": 4.0, "caption": "THE REAL WORLD."},
+    {"clip": 1, "dir": "~/cap1216/a", "start": 0.9, "seconds": 4.0, "caption": "SEND IT.", "crop_top": 162},
+    {"clip": 2, "dir": "~/cap1216/a", "start": 2.0, "seconds": 4.0, "caption": "OOPS.", "crop_top": 162}
+  ],
+  "voiceover": "posts/2026-12-16-worlddrive-paris-tokyo-sydney/voiceover.mp3",
+  "music_seed": 21,
+  "end_seconds": 3.0,
+  "animated_end_card": true,
+  "whooshes": true,
+  "tagline": "Drive anywhere on Earth."
+}

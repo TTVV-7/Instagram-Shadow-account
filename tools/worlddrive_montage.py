@@ -19,7 +19,14 @@ import os
 import subprocess
 import sys
 
+import wave
+
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from end_card import end_card_frames  # noqa: E402
+from punchy_edit_fx import whoosh  # noqa: E402
 
 FONTS, MONT, SPEC, OUT = sys.argv[1:5]
 spec = json.load(open(SPEC))
@@ -112,8 +119,9 @@ def main():
     # moment of each cut; without it every clip is used in order with trim_start/clip_seconds.
     cuts = spec.get("cuts") or [{"clip": i, "start": TRIM, "seconds": CLIP_S, "caption": captions[i] if i < len(captions) else ""}
                                 for i in range(len(info["clips"]))]
-    last, total = None, 0
+    last, total, hits = None, 0, []
     for cut in cuts:
+        hits.append(total / FPS)
         i = cut["clip"]
         # "dir": take this cut from another recording, e.g. the week's Earth bank (~/earth-bank/<date>).
         mont = os.path.expanduser(cut.get("dir", MONT))
@@ -124,17 +132,34 @@ def main():
         names = names[start:start + int(cut.get("seconds", CLIP_S) * FPS)]
         cap = caption_layer(cut.get("caption", ""), clip.get("place", ""))
         for j, n in enumerate(names):
-            img = Image.open(os.path.join(d, n)).convert("RGB").resize((W, H), Image.LANCZOS)
+            img = Image.open(os.path.join(d, n)).convert("RGB")
+            if cut.get("crop_top"):
+                # Trim the top (buttons the recording didn't hide) and keep 9:16, bottom (map credit) kept.
+                sw, sh = img.size
+                ct = int(cut["crop_top"])
+                cw = round((sh - ct) * sw / sh)
+                strip = img.crop((0, sh - 34, sw, sh)).resize((W, round(34 * W / sw)), Image.LANCZOS)
+                img = img.crop(((sw - cw) // 2, ct, (sw - cw) // 2 + cw, sh)).resize((W, H), Image.LANCZOS)
+                # The whole map credit line, unzoomed, back along the bottom.
+                img.paste(strip, (0, H - strip.height))
+            else:
+                img = img.resize((W, H), Image.LANCZOS)
             img = punch(img, 1 + 0.08 * max(0, 1 - j / 6))
             frame = img.convert("RGBA")
             frame.alpha_composite(cap)
             last = frame.convert("RGB")
             enc.stdin.write(last.tobytes())
             total += 1
-    card = end_card(last)
-    for i in range(int(END_S * FPS)):
-        enc.stdin.write(Image.blend(last, card, min(1.0, i / 6)).tobytes())
-        total += 1
+    if spec.get("animated_end_card"):
+        # The World Drive end card (tools/end_card.py: logo, game screens, worlddrive.app pill).
+        for frame in end_card_frames(last, spec, lambda size, wght: font(SG, size, wght), END_S):
+            enc.stdin.write(frame.tobytes())
+            total += 1
+    else:
+        card = end_card(last)
+        for i in range(int(END_S * FPS)):
+            enc.stdin.write(Image.blend(last, card, min(1.0, i / 6)).tobytes())
+            total += 1
     enc.stdin.close()
     enc.wait()
 
@@ -145,7 +170,23 @@ def main():
                    check=True, stdout=subprocess.DEVNULL)
     fade = f"afade=t=out:st={seconds - 1.2:.2f}:d=1.2"
     voice = spec.get("voiceover")
-    if voice:
+    if voice and spec.get("whooshes"):
+        # A whoosh into every cut and the end card (under the voice and music).
+        sr = 44100
+        fx = np.zeros(int(sr * (seconds + 0.5)))
+        rng = np.random.default_rng(5)
+        for t0 in hits[1:] + [total / FPS - END_S * FPS / FPS]:
+            w = whoosh(sr, 0.9, rng)
+            st = max(0, int((t0 - 0.45) * sr))
+            fx[st:st + len(w)] += w[:len(fx) - st]
+        fxwav = OUT.rsplit(".", 1)[0] + "-fx.wav"
+        with wave.open(fxwav, "wb") as f:
+            f.setnchannels(1); f.setsampwidth(2); f.setframerate(sr)
+            f.writeframes((np.clip(fx * 0.8, -1, 1) * 32767).astype(np.int16).tobytes())
+        graph = (f"[1:a]volume=0.24,{fade}[m];[3:a]volume=0.35[w];[2:a]adelay=250|250,loudnorm=I=-16:TP=-2[v];"
+                 f"[m][w][v]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+        cmd = ["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", wav, "-i", voice, "-i", fxwav, "-filter_complex", graph]
+    elif voice:
         # Voice up front, music low under it, then the whole mix to -14 LUFS.
         graph = (f"[1:a]volume=0.22,{fade}[m];[2:a]adelay=250|250,loudnorm=I=-16:TP=-2[v];"
                  f"[m][v]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
@@ -154,6 +195,8 @@ def main():
         cmd = ["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", wav, "-filter_complex", f"[1:a]{fade},loudnorm=I=-14:TP=-1.5:LRA=11[a]"]
     subprocess.run(cmd + ["-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest", OUT], check=True)
     os.remove(wav)
+    if os.path.exists(OUT.rsplit('.', 1)[0] + '-fx.wav'):
+        os.remove(OUT.rsplit('.', 1)[0] + '-fx.wav')
     os.remove(silent)
     print(OUT, f"{seconds:.1f}s")
 

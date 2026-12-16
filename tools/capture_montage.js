@@ -37,7 +37,8 @@ const PLAN = spotsArg.split( ',' ).map( entry => {
 } );
 const SPOTS = PLAN.map( p => p.spot );
 const SHOWCASE = 'pro=1&feats=all';
-const url = spot => `${ BASE }?${ SHOWCASE }&spot=${ encodeURIComponent( spot ) }`;
+// spot 'custom': a start of our own, CUSTOM_QS='at=lat,lon&heading=deg&name=...&region=...' (places.js's dropped pin).
+const url = spot => spot === 'custom' ? `${ BASE }?${ SHOWCASE }&${ process.env.CUSTOM_QS }` : `${ BASE }?${ SHOWCASE }&spot=${ encodeURIComponent( spot ) }`;
 const SECONDS = Number( secondsArg );
 const BASE = process.env.WORLD_DRIVE_URL || 'http://localhost:5199/';
 // Spot id → the name on its globe-panel button, from World Drive's own place lists.
@@ -55,14 +56,15 @@ let seed = Number( seedArg ) || 1;
 const rand = () => ( seed = ( seed * 16807 ) % 2147483647 ) / 2147483647;
 
 // Hide the driving dashboard; keep the stunt call-outs (.dhud-flash/.dhud-tricks/.dhud-pops) and credit.
-const CSS = `.dhud-cluster, .dhud-keys, .dhud-touch, #drive-ui .topbar, .live-tags, #toast { visibility: hidden !important; }`;
+const CSS = `.dhud-cluster, .dhud-keys, .dhud-touch, #drive-ui .topbar, .live-tags, #toast, #best-card, #drive-ui .get-out, #drive-ui .rocket-launch, #drive-ui .horn, #level-up { visibility: hidden !important; }`;
 
 // A wild line: full boost, hard steering into whatever is beside the road, hops. Returns
 // [ frame, 'down'|'up', key ] events for one clip.
 function stuntScript( frames ) {
 
 	const ev = [ [ 0, 'down', 'w' ], [ 0, 'down', 'Shift' ] ];
-	let f = Math.round( FPS * ( 0.3 + rand() * 0.4 ) );
+	// STRAIGHT=s: full boost straight ahead for that long first (e.g. at a landmark ahead).
+	let f = Math.round( FPS * ( Number( process.env.STRAIGHT ?? 0 ) + 0.3 + rand() * 0.4 ) );
 	while ( f < frames - 10 ) {
 
 		const r = rand();
@@ -113,17 +115,31 @@ async function releaseAll( page ) {
 	const page = await browser.newPage( { viewport: { width: 540, height: 960 } } );
 	// The ride is World Drive's saved pick (panel.js's 'world-drive.vehicle'), read as the page starts.
 	let ride = PLAN[ 0 ].ride;
-	await page.addInitScript( () => {
+	await page.addInitScript( day => {
 
 		// Trick mode on (walls bounce and throw the car up; since Nov 23 the default is to slide along them).
 		try { localStorage.setItem( 'world-drive.tricks', 'on' ); } catch {}
+		// DAY=1: day and night off (the game's fixed daytime sun), so every place is in daylight.
+		if ( day ) try { localStorage.setItem( 'world-drive.daylight', 'off' ); } catch {}
 		const r = window.name.startsWith( 'ride:' ) ? window.name.slice( 5 ) : '';
 		if ( r ) try { localStorage.setItem( 'world-drive.vehicle', r ); } catch {}
 
+	}, !! process.env.DAY );
+	// The Worker and Turnstile aren't on the dev server: answer them here (as capture_course.js does).
+	const json = ( route, body ) => route.fulfill( { status: 200, contentType: 'application/json', body: JSON.stringify( body ) } );
+	await page.route( '**/api/**', route => {
+
+		const p = new URL( route.request().url() ).pathname;
+		if ( p === '/api/config' ) return json( route, { mapsOn: true } );
+		if ( p === '/api/visit' ) return json( route, { mapsKey: process.env.google_api, left: 3, visit: 'reel' } );
+		if ( p === '/api/challenges' ) return json( route, { now: Date.now(), challenges: [] } );
+		return route.fulfill( { status: 404, body: '' } );
+
 	} );
+	await page.route( '**/challenges.cloudflare.com/**', route => route.fulfill( { status: 200, contentType: 'text/javascript', body: 'window.turnstile = { render( el, o ) { setTimeout( () => o.callback( "reel" ), 50 ); return 1; }, reset() {}, remove() {} };' } ) );
 	const open = async ( spot, r ) => {
 
-		await page.evaluate( v => { window.name = v ? `ride:${ v }` : ''; }, r ).catch( () => {} );
+		await page.evaluate( v => { window.name = v; }, r ? `ride:${ r }` : '' ).catch( () => {} );
 		await page.goto( url( spot ), { waitUntil: 'load', timeout: 90000 } );
 		await page.addStyleTag( { content: CSS } );
 
