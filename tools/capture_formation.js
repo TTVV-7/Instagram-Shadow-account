@@ -14,6 +14,7 @@
 // Writes <outDir>/clip-<n>/%05d.jpg (30 fps) and <outDir>/montage.json.
 
 const { chromium } = require( 'playwright' );
+const { liveFeed } = require( './live_feeds.js' );
 const fs = require( 'fs' );
 const path = require( 'path' );
 
@@ -50,6 +51,8 @@ const log = ( ...a ) => console.log( new Date().toISOString().slice( 11, 19 ), .
 
 	}, [ plan.daylight ?? null, plan.ride ?? null, plan.waves === 'extreme' ] );
 	let released = false;
+	// The real game's live feeds (satellites, aurora, launches...) from worlddrive.app (live_feeds.js).
+	await page.route( '**/api/**', async route => { if ( ! await liveFeed( route ) ) await route.fallback(); } );
 	await page.route( '**/api/planes*', route => route.fulfill( { status: 200, contentType: 'application/json', body: JSON.stringify( released ? { ...planesOf( FIX.adsb, 37.75, - 122.25 ), at: Date.now() } : { planes: [], at: Date.now() } ) } ) );
 	await page.route( '**/api/waves*', route => route.fulfill( { status: 200, contentType: 'application/json', body: JSON.stringify( wavesOf( FIX.erddap ) ) } ) );
 	await page.route( '**/api/weather*', route => route.fulfill( { status: 204, body: '' } ) );

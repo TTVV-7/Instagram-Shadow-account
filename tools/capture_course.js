@@ -15,6 +15,7 @@
 // Writes <outDir>/clip-<n>/%05d.jpg (30 fps) and <outDir>/montage.json.
 
 const { chromium } = require( 'playwright' );
+const { liveFeed } = require( './live_feeds.js' );
 const fs = require( 'fs' );
 const path = require( 'path' );
 
@@ -55,7 +56,9 @@ const CANVAS_ONLY = `body * { visibility: hidden !important; } canvas, #attribut
 
 	}, [ plan.daylight ?? null, plan.ride ?? null ] );
 	const json = ( route, body, status = 200 ) => route.fulfill( { status, contentType: 'application/json', body: JSON.stringify( body ) } );
-	await page.route( '**/api/**', route => {
+	await page.route( '**/api/**', async route => {
+
+		if ( await liveFeed( route ) ) return;
 
 		const url = new URL( route.request().url() );
 		const p = url.pathname;

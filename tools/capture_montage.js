@@ -17,6 +17,7 @@
 // Writes <outDir>/clip-<n>/%05d.jpg (30 fps, 540x960) and <outDir>/montage.json.
 
 const { chromium } = require( 'playwright' );
+const { liveFeed } = require( './live_feeds.js' );
 const fs = require( 'fs' );
 const path = require( 'path' );
 
@@ -112,7 +113,8 @@ async function releaseAll( page ) {
 
 	fs.mkdirSync( outDir, { recursive: true } );
 	const browser = await chromium.launch( { args: [ '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist' ] } );
-	const page = await browser.newPage( { viewport: { width: 540, height: 960 } } );
+	// DPR: the screen's pixel ratio (a phone's is 2-3; at 1 the globe's satellite lights are too faint to see).
+	const page = await browser.newPage( { viewport: { width: 540, height: 960 }, deviceScaleFactor: Number( process.env.DPR ?? 2 ) } );
 	// The ride is World Drive's saved pick (panel.js's 'world-drive.vehicle'), read as the page starts.
 	let ride = PLAN[ 0 ].ride;
 	await page.addInitScript( day => {
@@ -127,7 +129,9 @@ async function releaseAll( page ) {
 	}, !! process.env.DAY );
 	// The Worker and Turnstile aren't on the dev server: answer them here (as capture_course.js does).
 	const json = ( route, body ) => route.fulfill( { status: 200, contentType: 'application/json', body: JSON.stringify( body ) } );
-	await page.route( '**/api/**', route => {
+	await page.route( '**/api/**', async route => {
+
+		if ( await liveFeed( route ) ) return;
 
 		const p = new URL( route.request().url() ).pathname;
 		if ( p === '/api/config' ) return json( route, { mapsOn: true } );

@@ -19,6 +19,7 @@
 // Writes <outDir>/clip-<n>/%05d.jpg (30 fps) and <outDir>/montage.json (clips in order, with seconds).
 
 const { chromium } = require( 'playwright' );
+const { liveFeed } = require( './live_feeds.js' );
 const fs = require( 'fs' );
 const path = require( 'path' );
 
@@ -81,6 +82,8 @@ const KEYS = [ 'w', 'a', 'd', 'Shift', 'Space' ];
 	}, JSON.parse( process.env.LS_SEED || '{}' ) );
 	// The dev server has no Worker: /api/weather answers with the place's weather, or nothing (204).
 	let weatherNow = null;
+	// The real game's live feeds (satellites, aurora, launches...) from worlddrive.app (live_feeds.js).
+	await page.route( '**/api/**', async route => { if ( ! await liveFeed( route ) ) await route.fallback(); } );
 	await page.route( '**/api/weather*', route => weatherNow
 		? route.fulfill( { status: 200, contentType: 'application/json', body: JSON.stringify( { ...weatherNow, until: Date.now() + 3600e3 } ) } )
 		: route.fulfill( { status: 204, body: '' } ) );

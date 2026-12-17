@@ -20,9 +20,9 @@
   },
   {
    "clip": 0,
-   "dir": "~/cap/dropin2",
+   "dir": "~/cap/dropin5",
    "start": 0.0,
-   "seconds": 2.75,
+   "seconds": 2.55,
    "place": "The globe",
    "caption": "PICK ANY SPOT."
   },
@@ -30,7 +30,7 @@
    "clip": 0,
    "dir": "~/cap/formation",
    "start": 0.5,
-   "seconds": 2.55,
+   "seconds": 2.75,
    "place": "Live planes \u00b7 Supporter Pass",
    "caption": "REAL AIRLINERS."
   },

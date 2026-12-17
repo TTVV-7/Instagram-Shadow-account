@@ -4,6 +4,7 @@
 // Usage: node tools/capture_dropin.js <outDir> <spot> [secondsBefore=1] [secondsAfter=6]
 // Writes <outDir>/clip-0/%05d.jpg (30 fps, 540x960) and <outDir>/montage.json.
 const { chromium } = require( 'playwright' );
+const { liveFeed } = require( './live_feeds.js' );
 const fs = require( 'fs' );
 const path = require( 'path' );
 
@@ -18,15 +19,20 @@ const CSS = `#toast, #best-card, #level-up, .live-tags, #loading, #drive-ui .key
 	const dir = path.join( outDir, 'clip-0' );
 	fs.mkdirSync( dir, { recursive: true } );
 	const browser = await chromium.launch( { args: [ '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist' ] } );
-	const page = await browser.newPage( { viewport: { width: 540, height: 960 } } );
-	await page.addInitScript( ride => {
+	// DPR: the screen's pixel ratio (a phone's is 2-3; at 1 the globe's satellite lights are too faint to see).
+	const page = await browser.newPage( { viewport: { width: 540, height: 960 }, deviceScaleFactor: Number( process.env.DPR ?? 2 ) } );
+	await page.addInitScript( ( [ ride, day ] ) => {
 
-		try { localStorage.setItem( 'world-drive.daylight', 'off' ); } catch {}
+		// DAY=1: the game's fixed daytime sun. Left out, the real time of day, as players see it (the
+		// night side's city lights, and the satellites lit against the dark).
+		if ( day ) try { localStorage.setItem( 'world-drive.daylight', 'off' ); } catch {}
 		if ( ride ) try { localStorage.setItem( 'world-drive.vehicle', ride ); } catch {}
 
-	}, process.env.RIDE || '' );
+	}, [ process.env.RIDE || '', !! process.env.DAY ] );
 	const json = ( route, body ) => route.fulfill( { status: 200, contentType: 'application/json', body: JSON.stringify( body ) } );
-	await page.route( '**/api/**', route => {
+	await page.route( '**/api/**', async route => {
+
+		if ( await liveFeed( route ) ) return;
 
 		const p = new URL( route.request().url() ).pathname;
 		if ( p === '/api/config' ) return json( route, { mapsOn: true } );
@@ -43,6 +49,7 @@ const CSS = `#toast, #best-card, #level-up, .live-tags, #loading, #drive-ui .key
 	if ( process.env.PICK ) await page.getByRole( 'button', { name: process.env.PICK } ).first().waitFor( { timeout: 180000 } );
 	else await drive.waitFor( { timeout: 180000 } );
 	await page.waitForTimeout( 15000 );
+	console.log( 'satellites known:', await page.evaluate( () => fetch( '/api/satellites/all' ).then( r => r.status ) ) );
 	await page.evaluate( () => window.worldDriveCapture.start() );
 	let f = 0;
 	const shoot = async () => {
