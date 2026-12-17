@@ -1,0 +1,119 @@
+{
+ "cuts": [
+  {
+   "clip": 0,
+   "dir": "~/cap/london3",
+   "start": 1.8,
+   "seconds": 3.9,
+   "place": "London",
+   "caption": "DRIVE ANYWHERE.",
+   "crop_top": 40
+  },
+  {
+   "clip": 0,
+   "dir": "~/cap/rome2",
+   "start": 1.2,
+   "seconds": 2.8,
+   "place": "Rome",
+   "caption": "SEND IT.",
+   "crop_top": 40
+  },
+  {
+   "clip": 0,
+   "dir": "~/cap/dropin2",
+   "start": 0.0,
+   "seconds": 2.75,
+   "place": "The globe",
+   "caption": "PICK ANY SPOT."
+  },
+  {
+   "clip": 0,
+   "dir": "~/cap/formation",
+   "start": 0.5,
+   "seconds": 2.55,
+   "place": "Live planes \u00b7 Supporter Pass",
+   "caption": "REAL AIRLINERS."
+  },
+  {
+   "clip": 1,
+   "dir": "~/cap/formation",
+   "start": 0.3,
+   "seconds": 2.7,
+   "place": "Off San Francisco",
+   "caption": "EXTREME WAVES.",
+   "zoom": 2.3,
+   "focus_y": 0.84
+  },
+  {
+   "clip": 0,
+   "dir": "~/cap/moon2",
+   "start": 1.5,
+   "seconds": 2.9,
+   "place": "Your Moon base",
+   "caption": "MOON CITY."
+  },
+  {
+   "clip": 0,
+   "dir": "~/cap/gg",
+   "start": 1.2,
+   "seconds": 3.4,
+   "place": "Golden Gate Bridge",
+   "caption": "OOPS.",
+   "crop_top": 40
+  }
+ ],
+ "subs": [
+  [
+   0.25,
+   3.0,
+   "I turned the whole Earth into a driving game."
+  ],
+  [
+   3.0,
+   3.95,
+   "London..."
+  ],
+  [
+   4.05,
+   5.0,
+   "Rome..."
+  ],
+  [
+   5.0,
+   6.6,
+   "And it's not just driving."
+  ],
+  [
+   6.85,
+   9.4,
+   "Pick any spot on the globe, and drop in."
+  ],
+  [
+   9.7,
+   11.8,
+   "Fly next to real airliners."
+  ],
+  [
+   12.1,
+   14.75,
+   "Take it out on the ocean, with extreme waves."
+  ],
+  [
+   14.85,
+   17.5,
+   "Build your own city on the Moon."
+  ],
+  [
+   17.9,
+   21.0,
+   "And it's free to play, right in your browser."
+  ]
+ ],
+ "url_from": 17.6,
+ "voiceover": "/root/reel/out/voiceover.mp3",
+ "music_seed": 33,
+ "end_seconds": 3.0,
+ "animated_end_card": true,
+ "whooshes": true,
+ "tagline": "Drive anywhere on Earth."
+}

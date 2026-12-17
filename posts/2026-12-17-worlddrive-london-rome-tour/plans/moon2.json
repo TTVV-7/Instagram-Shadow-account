@@ -1,0 +1,4 @@
+{ "size": [540, 960], "places": [ { "spot": "moon-base", "ride": "lunar-rover", "settle": 30, "shots": [
+  { "kind": "orbit", "seconds": 4.5, "radius": 300, "height": 140, "degPerSec": 9, "lookUp": 0, "settle": 10 },
+  { "kind": "crane", "seconds": 4, "drive": "roll", "fromBack": 320, "fromHeight": 150, "toBack": 30, "toHeight": 10, "settle": 10 }
+] } ] }

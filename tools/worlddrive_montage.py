@@ -47,7 +47,38 @@ def font(name, size, wght):
 
 SG = "SpaceGrotesk%5Bwght%5D.ttf"
 CAP_F = font(SG, 118, 700)
-TAG_F = font(SG, 40, 700)
+TAG_F = font(SG, 50, 700)
+SUB_F = font(SG, 60, 700)
+URL_F = font(SG, 44, 700)
+
+
+def subtitle_layer(text, y=1400):
+    """The voiceover's words, big and readable for muted viewers (spec "subs": [[t0, t1, text]])."""
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=SUB_F) <= W - 160 or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    lines.append(cur)
+    for k, ln in enumerate(lines):
+        d.text((W // 2, y + k * 76), ln, font=SUB_F, fill=TEXT, anchor="mt", stroke_width=7, stroke_fill=(0, 0, 0, 255))
+    return layer
+
+
+def url_layer(y=1580):
+    """A small worlddrive.app pill (spec "url_from": seconds) so the site is on screen before the end card."""
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    label = "worlddrive.app"
+    tw = d.textlength(label, font=URL_F)
+    d.rounded_rectangle((W // 2 - tw / 2 - 30, y - 36, W // 2 + tw / 2 + 30, y + 36), 36, fill=ACCENT)
+    d.text((W // 2, y), label, font=URL_F, fill=BG, anchor="mm")
+    return layer
 
 
 def caption_layer(caption, place):
@@ -68,7 +99,7 @@ def caption_layer(caption, place):
         yy = y
         if place:
             dd.text((W // 2, yy), place.upper(), font=TAG_F, fill=shadow or ACCENT, anchor="mt")
-            yy += 62
+            yy += 72
         for ln in lines:
             dd.text((W // 2, yy), ln, font=CAP_F, fill=shadow or TEXT, anchor="mt", stroke_width=0)
             yy += 128
@@ -120,6 +151,7 @@ def main():
     cuts = spec.get("cuts") or [{"clip": i, "start": TRIM, "seconds": CLIP_S, "caption": captions[i] if i < len(captions) else ""}
                                 for i in range(len(info["clips"]))]
     last, total, hits = None, 0, []
+    subs_cache, url_pill = {}, url_layer()
     for cut in cuts:
         hits.append(total / FPS)
         i = cut["clip"]
@@ -130,7 +162,7 @@ def main():
         names = sorted(f for f in os.listdir(d) if f.endswith(".jpg"))
         start = int(cut.get("start", TRIM) * FPS)
         names = names[start:start + int(cut.get("seconds", CLIP_S) * FPS)]
-        cap = caption_layer(cut.get("caption", ""), clip.get("place", ""))
+        cap = caption_layer(cut.get("caption", ""), cut.get("place", clip.get("place", "")))
         for j, n in enumerate(names):
             img = Image.open(os.path.join(d, n)).convert("RGB")
             if cut.get("crop_top"):
@@ -144,9 +176,25 @@ def main():
                 img.paste(strip, (0, H - strip.height))
             else:
                 img = img.resize((W, H), Image.LANCZOS)
+            if cut.get("zoom"):
+                # "zoom": k, "focus_y": 0..1 — a closer frame round that height (e.g. the sea, not the sky).
+                k, fy = float(cut["zoom"]), float(cut.get("focus_y", 0.5))
+                cw, ch = W / k, H / k
+                top = min(max(0, fy * H - ch / 2), H - ch)
+                credit = img.crop((0, H - 64, W, H))
+                img = img.resize((W, H), Image.BILINEAR, box=((W - cw) / 2, top, (W + cw) / 2, top + ch))
+                img.paste(credit, (0, H - 64))
             img = punch(img, 1 + 0.08 * max(0, 1 - j / 6))
             frame = img.convert("RGBA")
             frame.alpha_composite(cap)
+            now = total / FPS
+            for t0, t1, text in spec.get("subs", []):
+                if t0 <= now < t1:
+                    if text not in subs_cache:
+                        subs_cache[text] = subtitle_layer(text)
+                    frame.alpha_composite(subs_cache[text])
+            if spec.get("url_from") is not None and now >= spec["url_from"]:
+                frame.alpha_composite(url_pill)
             last = frame.convert("RGB")
             enc.stdin.write(last.tobytes())
             total += 1
@@ -185,6 +233,8 @@ def main():
             f.writeframes((np.clip(fx * 0.8, -1, 1) * 32767).astype(np.int16).tobytes())
         graph = (f"[1:a]volume=0.24,{fade}[m];[3:a]volume=0.35[w];[2:a]adelay=250|250,loudnorm=I=-16:TP=-2[v];"
                  f"[m][w][v]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+        if spec.get("voice_delay") is not None:
+            graph = graph.replace("adelay=250|250", f"adelay={int(spec['voice_delay'] * 1000)}|{int(spec['voice_delay'] * 1000)}")
         cmd = ["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", wav, "-i", voice, "-i", fxwav, "-filter_complex", graph]
     elif voice:
         # Voice up front, music low under it, then the whole mix to -14 LUFS.

@@ -61,8 +61,11 @@ const KEYS = [ 'w', 'a', 'd', 'Shift', 'Space' ];
 	const args = process.env.GPU ? [ '--ignore-gpu-blocklist', '--enable-gpu-rasterization' ] : [ '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist' ];
 	const browser = await chromium.launch( { args } );
 	const page = await browser.newPage( { viewport: { width: W, height: H } } );
-	await page.addInitScript( () => {
+	// LS_SEED='{"key":"value",...}': localStorage set before the game starts (e.g. Moon base buildings
+	// owned: {"world-drive.coins":"{\"owned\":[\"base-greenhouse\"]}"}), for a shot of a built-up base.
+	await page.addInitScript( seed => {
 
+		for ( const [ k, v ] of Object.entries( seed ) ) try { localStorage.setItem( k, v ); } catch {}
 		// Calm driving: walls slide the ride along (no trick bounces).
 		try { localStorage.setItem( 'world-drive.tricks', 'off' ); } catch {}
 		const r = window.name.startsWith( 'ride:' ) ? window.name.slice( 5 ).split( '|' )[ 0 ] : '';
@@ -75,7 +78,7 @@ const KEYS = [ 'w', 'a', 'd', 'Shift', 'Space' ];
 
 		}
 
-	} );
+	}, JSON.parse( process.env.LS_SEED || '{}' ) );
 	// The dev server has no Worker: /api/weather answers with the place's weather, or nothing (204).
 	let weatherNow = null;
 	await page.route( '**/api/weather*', route => weatherNow
