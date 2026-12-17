@@ -5,7 +5,7 @@ Shots: 1 London, pickup launched over the Whitehall rooftops (opens on the airbo
 Features used: globe pick and drop in, real airliner, ocean waves (extreme), Moon base city.
 Astra (Codex): did NOT watch it. Tonight's sign-in code expired without a sign-in, so the Reel was made without Astra; its Dec 16 notes were applied (open on the wildest moment, each name said on its shot, VO subtitles, worlddrive.app pill on screen from 17.6 s, bigger place headers).
 Edit: tools/worlddrive_montage.py with spec.json (new: per-cut place, subs, url_from, zoom). Captures: capture_montage.js (London/Rome/Golden Gate, DAY=1, CUSTOM_QS), capture_dropin.js (new, PICK='Golden Gate'), capture_formation.js plans/formation.json, capture_cinematic.js plans/moon2.json with LS_SEED owning every base building.
-Status: DRAFT (sent to Tom Dec 16, 5 PM-ish Vancouver)
+Status: POSTED 2026-12-16 (Vancouver) with Tom's yes via vidIQ → https://www.instagram.com/reel/DhCIDcOsJxc/ · YouTube Short https://www.youtube.com/watch?v=uOv1G5o69Ho (public at 9:10 PM Vancouver)
 
 ## Caption
 I turned the whole Earth into a driving game 🌍
