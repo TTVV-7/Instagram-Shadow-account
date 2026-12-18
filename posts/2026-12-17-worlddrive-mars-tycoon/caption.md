@@ -8,7 +8,7 @@ New clips (all recorded Dec 17 with new tools/capture_colony.js, frame-stepped t
 - ~/cap/grown clip-0: huge late-game colony from above with UI, pulling back · clip-1: the same colony under a pink terraformed sky, no UI
 Astra (Codex): signed in (3rd code). Gave 5 hooks/captions/comment prompts (astra-lines.md), made its own cut from the same raw clips (reel-astra.mp4, astra-spec.json, astra-cut.md), and watched Claude's cut (notes-astra.md). Applied: quarry cut 0.4 s earlier, haul shot zoomed so its caption clears the in-game meter. Not applied: dropping the Earth opening line (it's the proven hook) and the place headers (house style).
 Edit: tools/worlddrive_montage.py with spec.json.
-Status: DRAFT (sent to Tom, awaiting his pick)
+Status: POSTED 2026-12-17 6:45 PM Vancouver with Tom's yes; Tom picked Astra's cut ("that quick intro feels better"), re-rendered without the "[laughs]" subtitle → https://www.instagram.com/reel/DhEloG4Cah4/ · YouTube Short https://www.youtube.com/watch?v=p89y9hy0RCM (public at 8:05 PM Vancouver)
 
 ## Caption
 I added a city builder to my driving game… on Mars 🚀
