@@ -1,0 +1,136 @@
+{
+ "cuts": [
+  {
+   "clip": 0,
+   "dir": "~/cap/smash2",
+   "start": 2.15,
+   "seconds": 3.6,
+   "place": "Mars Tycoon",
+   "caption": "SMASH IT."
+  },
+  {
+   "clip": 0,
+   "dir": "~/cap/grown",
+   "start": 0.3,
+   "seconds": 3.2,
+   "place": "Your Mars colony",
+   "caption": "BUILD A COLONY."
+  },
+  {
+   "clip": 3,
+   "dir": "~/cap/early",
+   "start": 0.4,
+   "seconds": 2.5,
+   "place": "City-builder view",
+   "caption": "TOP DOWN."
+  },
+  {
+   "clip": 4,
+   "dir": "~/cap/early",
+   "start": 1.6,
+   "seconds": 1.6,
+   "place": "Pick a building",
+   "caption": "DROP IT IN.",
+   "zoom": 1.45,
+   "focus_y": 0.3
+  },
+  {
+   "clip": 0,
+   "dir": "~/cap/early",
+   "start": 2.1,
+   "seconds": 2.15,
+   "place": "The quarry",
+   "caption": "SMASH ROCKS."
+  },
+  {
+   "clip": 0,
+   "dir": "~/cap/haul2",
+   "start": 4.3,
+   "seconds": 1.6,
+   "place": "Ore on the truck",
+   "caption": "HAUL IT HOME.",
+   "zoom": 1.3,
+   "focus_y": 0.62
+  },
+  {
+   "clip": 2,
+   "dir": "~/cap/early",
+   "start": 0.0,
+   "seconds": 1.6,
+   "place": "Day one",
+   "caption": "ONE LANDER.",
+   "zoom": 1.5,
+   "focus_y": 0.42
+  },
+  {
+   "clip": 1,
+   "dir": "~/cap/grown",
+   "start": 0.0,
+   "seconds": 2.05,
+   "place": "Later...",
+   "caption": "A WHOLE CITY."
+  },
+  {
+   "clip": 1,
+   "dir": "~/cap/early",
+   "start": 1.85,
+   "seconds": 2.3,
+   "place": "Mars Tycoon",
+   "caption": "FREE TO PLAY."
+  }
+ ],
+ "subs": [
+  [
+   0.25,
+   3.7,
+   "So I made a game where you can drive anywhere on Earth..."
+  ],
+  [
+   3.7,
+   6.9,
+   "and now you can build your own colony on Mars."
+  ],
+  [
+   6.9,
+   9.35,
+   "Look at it from above, like a city builder."
+  ],
+  [
+   9.35,
+   10.7,
+   "Drop in your buildings."
+  ],
+  [
+   10.7,
+   12.85,
+   "Then go smash rocks for ore..."
+  ],
+  [
+   12.85,
+   14.45,
+   "and haul it home yourself."
+  ],
+  [
+   14.45,
+   16.05,
+   "You start with one lander..."
+  ],
+  [
+   16.05,
+   18.4,
+   "and end up with a whole city."
+  ],
+  [
+   18.4,
+   20.6,
+   "It's free, right in your browser."
+  ]
+ ],
+ "url_from": 18.4,
+ "voiceover": "/root/reel/out/vo-raw.mp3",
+ "music_seed": 47,
+ "end_seconds": 3.0,
+ "animated_end_card": true,
+ "whooshes": true,
+ "tagline": "Drive anywhere. Build on Mars."
+}

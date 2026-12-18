@@ -1,0 +1,196 @@
+{
+  "cuts": [
+    {
+      "dir": "raw-early",
+      "clip": 0,
+      "start": 2.23334,
+      "seconds": 1.56668,
+      "place": "Mars Tycoon",
+      "caption": "MINING TRUCK?",
+      "zoom": 1.08
+    },
+    {
+      "dir": "raw-smash2",
+      "clip": 0,
+      "start": 3.46668,
+      "seconds": 2.10001,
+      "place": "World Drive",
+      "caption": "DRIVE ANYWHERE",
+      "zoom": 1.23
+    },
+    {
+      "dir": "raw-grown",
+      "clip": 0,
+      "start": 1e-05,
+      "seconds": 3.03334,
+      "place": "Mars Tycoon",
+      "caption": "BUILD ON MARS",
+      "zoom": 1
+    },
+    {
+      "dir": "raw-early",
+      "clip": 3,
+      "start": 0.60001,
+      "seconds": 2.30001,
+      "place": "Colony view",
+      "caption": "CITY BUILDER",
+      "zoom": 1.05
+    },
+    {
+      "dir": "raw-early",
+      "clip": 4,
+      "start": 1.50001,
+      "seconds": 1.63334,
+      "place": "Construction",
+      "caption": "REGOLITH DIGGER",
+      "zoom": 1.32,
+      "focus_y": 0.38
+    },
+    {
+      "dir": "raw-smash2",
+      "clip": 0,
+      "start": 1.60001,
+      "seconds": 2.10001,
+      "place": "Quarry",
+      "caption": "SMASH ROCKS",
+      "zoom": 1.29
+    },
+    {
+      "dir": "raw-haul2",
+      "clip": 0,
+      "start": 4.36668,
+      "seconds": 1.60001,
+      "place": "Ore delivery",
+      "caption": "HAUL IT HOME",
+      "zoom": 1.09,
+      "focus_y": 0.54
+    },
+    {
+      "dir": "raw-early",
+      "clip": 2,
+      "start": 0.50001,
+      "seconds": 1.70001,
+      "place": "Jezero crater",
+      "caption": "ONE LANDER",
+      "zoom": 1.19
+    },
+    {
+      "dir": "raw-grown",
+      "clip": 0,
+      "start": 3.06668,
+      "seconds": 1.90001,
+      "place": "Mars Tycoon",
+      "caption": "WHOLE CITY",
+      "zoom": 1
+    },
+    {
+      "dir": "raw-grown",
+      "clip": 1,
+      "start": 2.33334,
+      "seconds": 2.56668,
+      "place": "World Drive",
+      "caption": "PLAY FREE",
+      "zoom": 1
+    }
+  ],
+  "subs": [
+    [
+      0.1,
+      1.14,
+      "So I made a game"
+    ],
+    [
+      1.14,
+      1.94,
+      "where you can drive"
+    ],
+    [
+      1.94,
+      3.62,
+      "anywhere on Earth\u2026"
+    ],
+    [
+      3.62,
+      4.74,
+      "and now you can build"
+    ],
+    [
+      4.74,
+      6.82,
+      "your own colony on Mars."
+    ],
+    [
+      6.82,
+      8.02,
+      "Look at it from above,"
+    ],
+    [
+      8.02,
+      9.26,
+      "like a city builder."
+    ],
+    [
+      9.26,
+      10.62,
+      "Drop in your buildings."
+    ],
+    [
+      10.62,
+      11.94,
+      "Then go smash rocks"
+    ],
+    [
+      11.94,
+      12.74,
+      "for ore\u2026"
+    ],
+    [
+      12.74,
+      14.34,
+      "and haul it home yourself."
+    ],
+    [
+      14.34,
+      15.94,
+      "You start with one lander\u2026"
+    ],
+    [
+      15.94,
+      17.78,
+      "and end up with a whole city."
+    ],
+    [
+      17.78,
+      18.38,
+      "[laughs]"
+    ],
+    [
+      18.38,
+      19.22,
+      "It\u2019s free,"
+    ],
+    [
+      19.22,
+      20.5,
+      "right in your browser."
+    ]
+  ],
+  "voiceover": "voiceover.mp3",
+  "voice_delay": 0.1,
+  "music_seed": 7,
+  "whooshes": true,
+  "url_from": 16.6,
+  "animated_end_card": true,
+  "end_seconds": 3,
+  "tagline": "Build your colony on Mars.",
+  "end_cards": [
+    "../../raw-early/clip-0/00087",
+    "../../raw-grown/clip-1/00121",
+    "../../raw-haul2/clip-0/00140"
+  ],
+  "end_labels": [
+    "Mine",
+    "Mars Tycoon",
+    "Haul"
+  ]
+}
