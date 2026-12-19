@@ -1,0 +1,9 @@
+{
+"cuts":[
+{"clip":2,"start":4.2,"seconds":0.7,"place":"","caption":"NO BRAKES.","crop_top":162},
+{"clip":0,"start":1.6,"seconds":3.8,"place":"Barcelona","caption":"WALL RIDE.","crop_top":162},
+{"clip":1,"start":0,"seconds":3.5,"place":"Giza","caption":"FULL BOOST.","crop_top":162},
+{"clip":2,"start":2,"seconds":4,"place":"Rio de Janeiro","caption":"NAILED IT.","crop_top":162}],
+"subs":[[0.1,1.3,"So I made a game"],[1.3,2.2,"where you can drive"],[2.2,3.48,"anywhere on Earth…"],[3.53,4.46,"Barcelona."],[4.53,5.65,"The pyramids."],[8.06,8.8,"Rio."],[8.93,9.98,"Real places,"],[10,11.53,"very bad driving."],[11.6,12.3,"It’s free,"],[12.33,13.5,"right in your browser."]],
+"url_from":10,"voiceover":"astra-vo.wav","voice_delay":0.1,"music_seed":77,"end_seconds":3,"animated_end_card":true,"whooshes":true,"tagline":"Drive anywhere on Earth."
+}

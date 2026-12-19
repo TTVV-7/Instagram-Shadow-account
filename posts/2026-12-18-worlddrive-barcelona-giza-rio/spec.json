@@ -1,0 +1,76 @@
+{
+ "cuts": [
+  {
+   "clip": 0,
+   "start": 4.6,
+   "seconds": 0.7,
+   "place": "Rio de Janeiro",
+   "caption": "",
+   "crop_top": 162
+  },
+  {
+   "clip": 1,
+   "start": 1.9,
+   "seconds": 3.9,
+   "place": "Sagrada Família · Barcelona",
+   "caption": "SEND IT.",
+   "crop_top": 162
+  },
+  {
+   "clip": 2,
+   "start": 2.8,
+   "seconds": 2.4,
+   "place": "Pyramids of Giza",
+   "caption": "FULL BOOST.",
+   "crop_top": 162
+  },
+  {
+   "clip": 0,
+   "start": 1.8,
+   "seconds": 3.7,
+   "place": "Corcovado · Rio de Janeiro",
+   "caption": "OOPS.",
+   "crop_top": 162
+  }
+ ],
+ "subs": [
+  [
+   0.2,
+   1.3,
+   "So I made a game"
+  ],
+  [
+   1.3,
+   3.7,
+   "where you can drive anywhere on Earth..."
+  ],
+  [
+   3.7,
+   4.6,
+   "Barcelona."
+  ],
+  [
+   4.6,
+   6.0,
+   "The pyramids."
+  ],
+  [
+   7.1,
+   8.0,
+   "Rio."
+  ],
+  [
+   8.0,
+   10.7,
+   "Real places, very bad driving."
+  ]
+ ],
+ "url_from": 8.0,
+ "voiceover": "/root/work1218/voiceover.mp3",
+ "voice_delay": 0,
+ "music_seed": 1218,
+ "end_seconds": 3.0,
+ "animated_end_card": true,
+ "whooshes": true,
+ "tagline": "Drive anywhere on Earth."
+}

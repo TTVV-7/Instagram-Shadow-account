@@ -1,0 +1,16 @@
+{
+	"fps": 30,
+	"size": [
+		540,
+		960
+	],
+	"clips": [
+		{
+			"spot": "custom",
+			"ride": null,
+			"place": "Pyramids of Giza",
+			"frames": 180,
+			"credit": "Google; Airbus"
+		}
+	]
+}
