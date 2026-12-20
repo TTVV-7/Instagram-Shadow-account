@@ -1,7 +1,7 @@
 # Reel · Sat Dec 19, 2026 (Vancouver) · World Drive · FORMAT B (A/B test) · Hong Kong + Venice hook, then plane, snow, Ceres ball arena
 Account: @printyours.ca · Format: FORMAT B feature tour, Reel 1080x1920, 21.5 s (18.5 s of shots + 3 s animated end card). ElevenLabs "Luke - Upbeat Gaming Commentator" (XwoZPZxbynR76suxXMHd), eleven_v4, one take, split by its word timings so each name lands on its shot. Music seed 1219 + whooshes. All real in-game footage (Google 3D Earth, Ceres), no Blender. Map credit kept.
 Variation: new landmark pair (Hong Kong's Victoria Harbour, Venice's St Mark's Square) and features not shown on the last B day (Dec 16 had globe pick, real airliner, waves, Moon base): car turning into a plane, weather (snowstorm), the rebuilt Ceres ball arena (PR 221/228/229). The latest Reel's comments named no place.
-Status: DRAFT, sent to Tom (Claude's cut only: Astra wasn't signed in, both codes expired).
+Status: POSTED Dec 19 (Vancouver) with Tom's yes (Claude's cut, the only cut) → https://www.instagram.com/reel/DhJ3PObge2o/ · YouTube Short https://www.youtube.com/watch?v=abx7VUnVDPU (public at 9:20 PM Vancouver). TikTok: not connected.
 
 ## Shots (all new clips, recorded tonight)
 1. Hook 0.9 s: Venice, pickup thrown over the rooftops toward the lagoon (360 spin, big air) · cap/venice2 (45.43420,12.33640 hdg 95, seed 7)
