@@ -1,0 +1,3 @@
+{ "size": [540, 960], "places": [ { "spot": "manhattan", "ride": "muscle-car", "settle": 25,
+  "weather": { "kind": "snow", "strength": "moderate", "temp": -3, "text": "snow", "wind": 4, "windFrom": 300, "cloud": 0.95, "visibility": 6000 },
+  "shots": [ { "kind": "chase", "seconds": 6, "drive": "boost", "settle": 2 } ] } ] }

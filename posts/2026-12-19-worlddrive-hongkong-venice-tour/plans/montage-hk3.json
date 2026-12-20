@@ -1,0 +1,16 @@
+{
+	"fps": 30,
+	"size": [
+		540,
+		960
+	],
+	"clips": [
+		{
+			"spot": "custom",
+			"ride": null,
+			"place": "Victoria Harbour",
+			"frames": 150,
+			"credit": "Google"
+		}
+	]
+}

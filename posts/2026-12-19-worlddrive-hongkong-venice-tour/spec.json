@@ -1,0 +1,122 @@
+{
+ "cuts": [
+  {
+   "dir": "/root/work1219/cap/venice2",
+   "clip": 0,
+   "start": 3.95,
+   "seconds": 0.9,
+   "place": "Venice",
+   "caption": ""
+  },
+  {
+   "dir": "/root/work1219/cap/hk3",
+   "clip": 0,
+   "start": 0.3,
+   "seconds": 3.1,
+   "place": "Victoria Harbour \u00b7 Hong Kong",
+   "caption": "FLOOR IT."
+  },
+  {
+   "dir": "/root/work1219/cap/venice3",
+   "clip": 0,
+   "start": 0.3,
+   "seconds": 2.6,
+   "place": "St Mark's Square \u00b7 Venice",
+   "caption": "SEND IT."
+  },
+  {
+   "dir": "/root/work1219/cap/hkplane",
+   "clip": 0,
+   "start": 0.9,
+   "seconds": 2.4,
+   "place": "Victoria Harbour \u00b7 Hong Kong",
+   "caption": "WINGS OUT.",
+   "crop_top": 162
+  },
+  {
+   "dir": "/root/work1219/cap/snow2",
+   "clip": 0,
+   "start": 0.7,
+   "seconds": 2.6,
+   "place": "Times Square \u00b7 New York",
+   "caption": "SNOWSTORM."
+  },
+  {
+   "dir": "/root/work1219/cap/ball",
+   "clip": 0,
+   "start": 0.35,
+   "seconds": 4.1,
+   "place": "Ball arena \u00b7 Ceres",
+   "caption": "GOAL?",
+   "crop_top": 250
+  },
+  {
+   "dir": "/root/work1219/cap/venice3",
+   "clip": 0,
+   "start": 2.9,
+   "seconds": 2.8,
+   "place": "St Mark's Square \u00b7 Venice",
+   "caption": "OOPS."
+  }
+ ],
+ "subs": [
+  [
+   0.15,
+   1.45,
+   "I turned the whole Earth"
+  ],
+  [
+   1.45,
+   2.8,
+   "into a driving game."
+  ],
+  [
+   2.8,
+   4.0,
+   "Hong Kong..."
+  ],
+  [
+   4.0,
+   4.95,
+   "Venice..."
+  ],
+  [
+   4.95,
+   6.45,
+   "And it's not just driving."
+  ],
+  [
+   6.6,
+   8.5,
+   "Turn your car into a plane."
+  ],
+  [
+   9.0,
+   11.1,
+   "Drive through a snowstorm in New York."
+  ],
+  [
+   11.6,
+   14.1,
+   "Score goals in a dome on Ceres."
+  ],
+  [
+   15.7,
+   16.95,
+   "And it's all free,"
+  ],
+  [
+   16.95,
+   18.5,
+   "right in your browser."
+  ]
+ ],
+ "url_from": 15.7,
+ "voiceover": "/root/work1219/edit/voiceover.wav",
+ "voice_delay": 0,
+ "music_seed": 1219,
+ "end_seconds": 3.0,
+ "animated_end_card": true,
+ "whooshes": true,
+ "tagline": "Drive anywhere on Earth."
+}

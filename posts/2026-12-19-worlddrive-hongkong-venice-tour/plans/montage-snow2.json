@@ -1,0 +1,16 @@
+{
+	"fps": 30,
+	"size": [
+		540,
+		960
+	],
+	"clips": [
+		{
+			"spot": "custom",
+			"ride": "muscle-car",
+			"place": "Times Square",
+			"frames": 180,
+			"credit": "Google; Vexcel Imaging US, Inc.; Data SIO, NOAA, U.S. Navy, NGA, GEBCO; Airbus"
+		}
+	]
+}

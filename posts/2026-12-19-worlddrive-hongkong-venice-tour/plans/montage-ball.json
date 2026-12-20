@@ -1,0 +1,27 @@
+{
+	"fps": 30,
+	"size": [
+		540,
+		960
+	],
+	"clips": [
+		{
+			"spot": "ceres-arena",
+			"place": "Ceres",
+			"frames": 150,
+			"credit": ""
+		},
+		{
+			"spot": "ceres-arena",
+			"place": "Ceres",
+			"frames": 135,
+			"credit": ""
+		},
+		{
+			"spot": "ceres-arena",
+			"place": "Ceres",
+			"frames": 135,
+			"credit": ""
+		}
+	]
+}

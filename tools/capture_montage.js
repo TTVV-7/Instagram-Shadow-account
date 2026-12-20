@@ -57,7 +57,7 @@ let seed = Number( seedArg ) || 1;
 const rand = () => ( seed = ( seed * 16807 ) % 2147483647 ) / 2147483647;
 
 // Hide the driving dashboard; keep the stunt call-outs (.dhud-flash/.dhud-tricks/.dhud-pops) and credit.
-const CSS = `.dhud-cluster, .dhud-keys, .dhud-touch, #drive-ui .topbar, .live-tags, #toast, #best-card, #drive-ui .get-out, #drive-ui .rocket-launch, #drive-ui .horn, #level-up { visibility: hidden !important; }`;
+const CSS = `.dhud-cluster, .dhud-keys, .dhud-touch, #drive-ui .topbar, #drive-ui .feed-chips, #drive-ui [class$="-chip"], #drive-ui .live-chip, .live-tags, #toast, #best-card, #drive-ui .get-out, #drive-ui .rocket-launch, #drive-ui .horn, #level-up, #drive-ui .place, #drive-ui .keys, #drive-ui .keys-toggle, .xp-hud { display: none !important; }`;
 
 // A wild line: full boost, hard steering into whatever is beside the road, hops. Returns
 // [ frame, 'down'|'up', key ] events for one clip.
@@ -117,7 +117,7 @@ async function releaseAll( page ) {
 	const page = await browser.newPage( { viewport: { width: 540, height: 960 }, deviceScaleFactor: Number( process.env.DPR ?? 2 ) } );
 	// The ride is World Drive's saved pick (panel.js's 'world-drive.vehicle'), read as the page starts.
 	let ride = PLAN[ 0 ].ride;
-	await page.addInitScript( day => {
+	await page.addInitScript( ( { day, weather } ) => {
 
 		// Trick mode on (walls bounce and throw the car up; since Nov 23 the default is to slide along them).
 		try { localStorage.setItem( 'world-drive.tricks', 'on' ); } catch {}
@@ -125,8 +125,15 @@ async function releaseAll( page ) {
 		if ( day ) try { localStorage.setItem( 'world-drive.daylight', 'off' ); } catch {}
 		const r = window.name.startsWith( 'ride:' ) ? window.name.slice( 5 ) : '';
 		if ( r ) try { localStorage.setItem( 'world-drive.vehicle', r ); } catch {}
+		// WEATHER='{...}' (worker/drive/weather.js's answer shape): that weather, as a supporter with Live weather on.
+		if ( weather ) {
 
-	}, !! process.env.DAY );
+			window.worldDriveWeatherTest = { supporter: true };
+			try { localStorage.setItem( 'world-drive.weather', 'on' ); localStorage.setItem( 'world-drive.weather-effects', 'on' ); } catch {}
+
+		}
+
+	}, { day: !! process.env.DAY, weather: !! process.env.WEATHER } );
 	// The Worker and Turnstile aren't on the dev server: answer them here (as capture_course.js does).
 	const json = ( route, body ) => route.fulfill( { status: 200, contentType: 'application/json', body: JSON.stringify( body ) } );
 	await page.route( '**/api/**', async route => {
@@ -134,6 +141,7 @@ async function releaseAll( page ) {
 		if ( await liveFeed( route ) ) return;
 
 		const p = new URL( route.request().url() ).pathname;
+		if ( p.startsWith( '/api/weather' ) ) return process.env.WEATHER ? json( route, { ...JSON.parse( process.env.WEATHER ), until: Date.now() + 3600e3 } ) : route.fulfill( { status: 204, body: '' } );
 		if ( p === '/api/config' ) return json( route, { mapsOn: true } );
 		if ( p === '/api/visit' ) return json( route, { mapsKey: process.env.google_api, left: 3, visit: 'reel' } );
 		if ( p === '/api/challenges' ) return json( route, { now: Date.now(), challenges: [] } );

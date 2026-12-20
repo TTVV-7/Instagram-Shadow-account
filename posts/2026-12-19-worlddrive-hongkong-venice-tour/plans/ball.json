@@ -1,0 +1,5 @@
+{ "ride": "hypercar", "spot": "Cerealia Facula", "takes": [
+ { "seconds": 5, "place": null, "settle": 5, "keys": [[0,"down","w"],[0,"down","Shift"],[2.2,"down","Space"],[2.35,"up","Space"]] },
+ { "seconds": 4.5, "place": { "car": { "p": [0,60,0], "v": [0,30,0], "f": [0,1,0], "u": [0,0,1] }, "ball": { "p": [3,100,2.6] } }, "keys": [[0,"down","w"],[0,"down","Shift"]] },
+ { "seconds": 4.5, "place": { "car": { "p": [-20,50,0], "v": [10,30,0], "f": [0.3,0.95,0], "u": [0,0,1] }, "ball": { "p": [0,100,2.6] } }, "keys": [[0,"down","w"],[0,"down","Shift"],[0.9,"down","Space"],[1.0,"up","Space"],[1.15,"down","Space"],[1.25,"up","Space"]] }
+]}

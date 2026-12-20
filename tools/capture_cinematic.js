@@ -61,7 +61,7 @@ const KEYS = [ 'w', 'a', 'd', 'Shift', 'Space' ];
 	fs.mkdirSync( outDir, { recursive: true } );
 	const args = process.env.GPU ? [ '--ignore-gpu-blocklist', '--enable-gpu-rasterization' ] : [ '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist' ];
 	const browser = await chromium.launch( { args } );
-	const page = await browser.newPage( { viewport: { width: W, height: H } } );
+	const page = await browser.newPage( { viewport: { width: W, height: H }, deviceScaleFactor: Number( process.env.DPR ?? 1 ) } );
 	// LS_SEED='{"key":"value",...}': localStorage set before the game starts (e.g. Moon base buildings
 	// owned: {"world-drive.coins":"{\"owned\":[\"base-greenhouse\"]}"}), for a shot of a built-up base.
 	await page.addInitScript( seed => {
