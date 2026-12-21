@@ -1,7 +1,7 @@
 # Reel · Sun Dec 20, 2026 (Vancouver) · World Drive · FORMAT A (A/B test) · new trio + ride swap: New York, Pisa, Singapore in a monster truck
 Account: @printyours.ca · Format: FORMAT A, Reel 1080x1920, 14.6 s (0.7 s Singapore hook + DUMBO/New York 3.9 + Pisa 3.4 + Singapore 3.6 + 3 s end card). ElevenLabs "Luke - Upbeat Gaming Commentator" (XwoZPZxbynR76suxXMHd), eleven_v4, one take, re-timed so each place name lands on its shot. Music seed 1220 + whooshes. Real in-game Google 3D Earth footage, monster truck (pass ride), full boost, trick mode, DAY=1. Map credit kept.
 Variation: new trio + ride swap (monster truck instead of the pickup). Comments on the Dec 16/18 Reels named no place. Hook: the Singapore big air, which the last shot builds back up to (visual loop).
-Status: DRAFT (sent to Tom Dec 20 evening Vancouver).
+Status: POSTED Dec 20 (Vancouver) with Tom's yes: the City Drive beta cut (reel-citydrive.mp4, now reel.mp4) with the City Drive caption line → https://www.instagram.com/reel/DhMU5qdhQtr/ · YouTube Short https://www.youtube.com/watch?v=L17AMlr7AOA (public at 8:15 PM Vancouver). The Google Earth cut (reel-claude.mp4) was not posted.
 
 ## New clips (all recorded tonight, tools/capture_montage.js custom spots, monster-truck)
 - dumbo: Washington St, DUMBO, Brooklyn (40.70280,-73.98950 hdg 352, STRAIGHT 1.6, seed 23): Manhattan Bridge view, wall ride up a brick building, 360 spin, big air.
