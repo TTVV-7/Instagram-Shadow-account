@@ -1,0 +1,16 @@
+{
+	"fps": 30,
+	"size": [
+		540,
+		960
+	],
+	"clips": [
+		{
+			"spot": "custom",
+			"ride": "monster-truck",
+			"place": "DUMBO",
+			"frames": 180,
+			"credit": "Google; Vexcel Imaging US, Inc.; Airbus"
+		}
+	]
+}

@@ -1,0 +1,80 @@
+{
+ "cuts": [
+  {
+   "dir": "/root/cap/mbs2",
+   "clip": 0,
+   "start": 1.8,
+   "seconds": 0.7,
+   "place": "Singapore",
+   "caption": "",
+   "crop_top": 162
+  },
+  {
+   "dir": "/root/cap/dumbo",
+   "clip": 0,
+   "start": 0.4,
+   "seconds": 3.9,
+   "place": "DUMBO \u00b7 New York",
+   "caption": "WALL RIDE.",
+   "crop_top": 162
+  },
+  {
+   "dir": "/root/cap/pisa",
+   "clip": 0,
+   "start": 1.3,
+   "seconds": 3.4,
+   "place": "Leaning Tower of Pisa",
+   "caption": "ROOF HOP.",
+   "crop_top": 162
+  },
+  {
+   "dir": "/root/cap/mbs2",
+   "clip": 0,
+   "start": 0.1,
+   "seconds": 3.6,
+   "place": "Singapore",
+   "caption": "LIFTOFF.",
+   "crop_top": 162
+  }
+ ],
+ "subs": [
+  [
+   0.2,
+   1.2,
+   "So I made a game"
+  ],
+  [
+   1.2,
+   3.6,
+   "where you can drive anywhere on Earth..."
+  ],
+  [
+   3.65,
+   4.6,
+   "New York."
+  ],
+  [
+   4.7,
+   5.6,
+   "Pisa."
+  ],
+  [
+   8.1,
+   9.0,
+   "Singapore."
+  ],
+  [
+   9.1,
+   11.6,
+   "Real places, very bad driving."
+  ]
+ ],
+ "url_from": 7.6,
+ "voiceover": "/root/work/voiceover.mp3",
+ "voice_delay": 0,
+ "music_seed": 1220,
+ "end_seconds": 3.0,
+ "animated_end_card": true,
+ "whooshes": true,
+ "tagline": "Drive anywhere on Earth."
+}

@@ -1,0 +1,16 @@
+{
+	"fps": 30,
+	"size": [
+		540,
+		960
+	],
+	"clips": [
+		{
+			"spot": "custom",
+			"ride": "monster-truck",
+			"place": "Leaning Tower of Pisa",
+			"frames": 180,
+			"credit": "Google; Data SIO, NOAA, U.S. Navy, NGA, GEBCO; Airbus"
+		}
+	]
+}
