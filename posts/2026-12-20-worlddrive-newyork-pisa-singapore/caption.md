@@ -32,3 +32,7 @@ So I made a game where you can drive anywhere on Earth... New York. Pisa. Singap
 
 ## Astra
 Not signed in tonight: two device codes posted, both expired. Only Claude's cut.
+
+## City Drive beta version (Tom asked Dec 20, 5:55 PM: "Can you re-record in the beta mode?")
+reel-citydrive.mp4, 14.6 s, same voiceover and timing, music seed 1221. All new takes in City Drive beta (/city/?place=lat,lon, built from OpenStreetMap + Overture in the browser), monster truck, recorded frame by frame with the new tools/capture_city.js (fake clock, HUD hidden, map credit shrunk to one line). Clips: citycap/nyc2 (DUMBO square, road start: boost down the avenue, swerve into a courtyard, boxes flying), pisa2 (Pisa square: wall scrape past houses, bus, tree crash), sg2 (Esplanade square: smashes a red car, across the park, big air = hook). Dropped: nyc first take (started on the sidewalk against a wall). No landmarks are built in City Drive places yet (no Leaning Tower, no Manhattan Bridge), so the shots read as generic city blocks.
+Proposed caption change: "New York, Pisa, Singapore… built on the spot from the real map in City Drive beta. Real places, very bad driving."

@@ -1,0 +1,76 @@
+{
+ "cuts": [
+  {
+   "dir": "/root/citycap/sg2",
+   "clip": 0,
+   "start": 4.3,
+   "seconds": 0.7,
+   "place": "City Drive beta \u00b7 Singapore",
+   "caption": ""
+  },
+  {
+   "dir": "/root/citycap/nyc2",
+   "clip": 0,
+   "start": 0.5,
+   "seconds": 3.9,
+   "place": "City Drive beta \u00b7 New York",
+   "caption": "NO BRAKES."
+  },
+  {
+   "dir": "/root/citycap/pisa2",
+   "clip": 0,
+   "start": 1.4,
+   "seconds": 3.4,
+   "place": "City Drive beta \u00b7 Pisa",
+   "caption": "WALL SCRAPE."
+  },
+  {
+   "dir": "/root/citycap/sg2",
+   "clip": 0,
+   "start": 1.3,
+   "seconds": 3.6,
+   "place": "City Drive beta \u00b7 Singapore",
+   "caption": "SEND IT."
+  }
+ ],
+ "subs": [
+  [
+   0.2,
+   1.2,
+   "So I made a game"
+  ],
+  [
+   1.2,
+   3.6,
+   "where you can drive anywhere on Earth..."
+  ],
+  [
+   3.65,
+   4.6,
+   "New York."
+  ],
+  [
+   4.7,
+   5.6,
+   "Pisa."
+  ],
+  [
+   8.1,
+   9.0,
+   "Singapore."
+  ],
+  [
+   9.1,
+   11.6,
+   "Real places, very bad driving."
+  ]
+ ],
+ "url_from": 7.6,
+ "voiceover": "/root/work/voiceover.mp3",
+ "voice_delay": 0,
+ "music_seed": 1221,
+ "end_seconds": 3.0,
+ "animated_end_card": true,
+ "whooshes": true,
+ "tagline": "Drive anywhere on Earth."
+}

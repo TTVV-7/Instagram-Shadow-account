@@ -1,0 +1,15 @@
+{
+	"fps": 30,
+	"size": [
+		540,
+		960
+	],
+	"clips": [
+		{
+			"spot": "city",
+			"place": "Singapore",
+			"frames": 150,
+			"credit": "City Drive beta · © OpenStreetMap, Overture Maps"
+		}
+	]
+}
