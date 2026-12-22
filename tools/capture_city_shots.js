@@ -12,7 +12,7 @@ const [ planFile, outDir, only ] = process.argv.slice( 2 );
 const plan = JSON.parse( fs.readFileSync( planFile ) );
 const FPS = 30, BASE = process.env.BASE || 'http://localhost:5199', SCOUT = Number( process.env.SCOUT || 0 );
 const log = ( ...a ) => console.log( new Date().toISOString().slice( 11, 19 ), ...a );
-const HIDE = '#weather,#time,#damage,#chips,#side,#map,#maphint,#wanted,.dhud-cluster,.drive-hud,.drive-hint,.steer-stick,#hud>*:not(#credit){display:none!important}#credit{font-size:9px!important}';
+const HIDE = 'body>*:not(#app):not(#hud):not(#credit),#app>*:not(canvas),.dhud-cluster,.drive-hud,.drive-hint,.steer-stick,#hud>*:not(#credit){display:none!important}#credit,#credit .credit-chip{font-size:9px!important}';
 
 // The free look (the game's own drag to look): [ [ t, yaw degrees ] ... ], eased between; null = left alone.
 const lookAt = ( keys, t ) => {
@@ -100,11 +100,12 @@ const lookAt = ( keys, t ) => {
 		fs.mkdirSync( dir, { recursive: true } );
 		const ride = rides.includes( shot.ride ) ? shot.ride : 'monster-truck';
 		await page.evaluate( r => { document.getElementById( 'ride' ).value = r; window.cityDrive.chase.reset(); }, ride );
-		const put = await page.evaluate( ( { at, heading, snap } ) => {
+		const put = await page.evaluate( ( { at, heading, snap, turn } ) => {
 
 			let [ e, n ] = window.__en( at ), h = heading;
 			const s = snap ? window.__street( e, n, h ) : null;
 			if ( s ) ( { e, n, h } = s );
+			h += turn ?? 0;
 			window.cityDrive.driveAt( e, n, h );
 			return { e, n, h };
 

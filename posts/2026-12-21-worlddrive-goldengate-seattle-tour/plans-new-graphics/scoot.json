@@ -1,0 +1,33 @@
+{
+ "place": [
+  47.6195,
+  -122.348
+ ],
+ "name": "Seattle",
+ "shots": [
+  {
+   "id": "sea-scoot",
+   "at": [
+    47.6165,
+    -122.3447
+   ],
+   "heading": 315,
+   "snap": true,
+   "ride": "trail-scooter",
+   "seconds": 9,
+   "follow": 6,
+   "keys": [
+    [
+     0,
+     "down",
+     "w"
+    ],
+    [
+     1,
+     "down",
+     "Shift"
+    ]
+   ]
+  }
+ ]
+}

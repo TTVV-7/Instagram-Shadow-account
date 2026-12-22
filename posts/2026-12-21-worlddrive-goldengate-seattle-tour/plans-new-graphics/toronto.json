@@ -1,0 +1,59 @@
+{
+ "place": [
+  43.64,
+  -79.393
+ ],
+ "name": "Toronto",
+ "shots": [
+  {
+   "id": "tor-snow",
+   "at": [
+    43.6366,
+    -79.4015
+   ],
+   "heading": 62,
+   "snap": true,
+   "ride": "pickup-truck",
+   "weather": "snow",
+   "seconds": 7,
+   "follow": 3,
+   "keys": [
+    [
+     0,
+     "down",
+     "w"
+    ],
+    [
+     0,
+     "down",
+     "Shift"
+    ],
+    [
+     3,
+     "down",
+     "a"
+    ],
+    [
+     3.5,
+     "up",
+     "a"
+    ],
+    [
+     3.6,
+     "down",
+     "d"
+    ],
+    [
+     4.4,
+     "up",
+     "d"
+    ],
+    [
+     4.8,
+     "tap",
+     "Space"
+    ]
+   ]
+  }
+ ]
+}
