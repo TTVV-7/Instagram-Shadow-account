@@ -14,7 +14,7 @@
    "heading": 315,
    "snap": true,
    "ride": "trail-scooter",
-   "seconds": 9,
+   "seconds": 7.5,
    "follow": 6,
    "keys": [
     [
@@ -27,6 +27,10 @@
      "down",
      "Shift"
     ]
+   ],
+   "draw": [
+    1.3,
+    7.5
    ]
   }
  ]

@@ -1,9 +1,18 @@
 # Reel · Mon Dec 21, 2026 (Vancouver) · World Drive · FORMAT B (A/B test) · Golden Gate + Seattle, then police chase, snowstorm, Mars
 Account: @printyours.ca · Format: FORMAT B, Reel 1080x1920, 24.7 s (8 cuts + 3 s end card). ElevenLabs "Luke - Upbeat Gaming Commentator" (XwoZPZxbynR76suxXMHd), eleven_v4, one take. Music seed 1222, whooshes, crash thumps and a police siren made in the edit after the game's own siren.
 Variation: "you asked" (a commenter asked for electric scooters on the Dec 18 Reel; the trail scooter is in the game). All Earth shots are City Drive, the free Earth, so "it's free" is true for what's shown.
-Status: NOT TO BE POSTED as is. Tom (Dec 21, 7:40 PM Vancouver) wants it redone with new clips once the new City Drive graphics are live.
+Status: DRAFT, sent to Tom Dec 21 (11:55 PM Vancouver) for his yes. The file to post is reel-new-graphics.mp4. The first cut (reel.mp4, old graphics) is not to be posted.
 
-## New clips (all recorded tonight; plans/ has the settings)
+## New-graphics cut (every clip re-recorded Dec 21 night from the live version with PR 253; plans-new-graphics/ and spec-new-graphics.json)
+- fall-b: Golden Gate, monster truck through the rail, into the sea, turns into a boat (hook + payoff).
+- gg-sunset: Golden Gate deck at sunset, hypercar thrown over a school bus.
+- sea-scoot: Seattle, trail scooter towards the Space Needle.
+- ch-c: Seattle at dusk, muscle car boxed in with the police around it.
+- tor-snow: Toronto snowstorm, pickup jumps a streetcar.
+- devil: Mars, monster truck through a dust devil (new take; dust devils placed ahead for the shot).
+Same voiceover and caption. 9 cuts + 3 s end card, 24.7 s, -14.8 LUFS.
+
+## First cut's clips, not used (all recorded tonight; plans/ has the settings)
 - gg-sunset: Golden Gate Bridge deck at sunset, hypercar, traffic pile-up.
 - gg-fall: Golden Gate approach, monster truck goes over the side, falls to the sea and turns into a boat (hook + payoff).
 - sea-scoot: Seattle, trail scooter towards the Space Needle, through traffic.
