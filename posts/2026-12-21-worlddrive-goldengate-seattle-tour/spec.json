@@ -1,0 +1,189 @@
+{
+ "cuts": [
+  {
+   "dir": "/root/cap/gg-fall",
+   "clip": 0,
+   "start": 0.05,
+   "seconds": 0.9,
+   "place": "",
+   "caption": ""
+  },
+  {
+   "dir": "/root/cap/gg-sunset",
+   "clip": 0,
+   "start": 1.2,
+   "seconds": 3.7,
+   "place": "Golden Gate Bridge",
+   "caption": "FLOOR IT."
+  },
+  {
+   "dir": "/root/cap/sea-scoot",
+   "clip": 0,
+   "start": 0.3,
+   "seconds": 3.8,
+   "place": "Seattle",
+   "caption": "YOU ASKED."
+  },
+  {
+   "dir": "/root/cap/sea-chase3",
+   "clip": 0,
+   "start": 1.8,
+   "seconds": 3.35,
+   "place": "Seattle · police chase",
+   "caption": "OUTRUN THEM."
+  },
+  {
+   "dir": "/root/cap/tor-snow3",
+   "clip": 0,
+   "start": 1.9,
+   "seconds": 2.2,
+   "place": "Toronto · snowstorm",
+   "caption": "NO GRIP."
+  },
+  {
+   "dir": "/root/cap/devil",
+   "clip": 0,
+   "start": 0.6,
+   "seconds": 3.4,
+   "place": "Mars · dust devil",
+   "caption": "SEND IT."
+  },
+  {
+   "dir": "/root/cap/gg-fall",
+   "clip": 0,
+   "start": 2.55,
+   "seconds": 2.8,
+   "place": "Golden Gate Bridge",
+   "caption": "OOPS."
+  },
+  {
+   "dir": "/root/cap/gg-fall",
+   "clip": 0,
+   "start": 5.35,
+   "seconds": 1.55,
+   "place": "",
+   "caption": "IT'S A BOAT NOW."
+  }
+ ],
+ "subs": [
+  [
+   0.08,
+   1.0,
+   "So I made a game"
+  ],
+  [
+   1.0,
+   2.3,
+   "where you can drive"
+  ],
+  [
+   2.3,
+   3.25,
+   "anywhere on Earth!"
+  ],
+  [
+   3.28,
+   4.5,
+   "The Golden Gate..."
+  ],
+  [
+   4.7,
+   5.24,
+   "Seattle,"
+  ],
+  [
+   5.24,
+   6.6,
+   "on an electric scooter,"
+  ],
+  [
+   6.72,
+   7.4,
+   "because one of you"
+  ],
+  [
+   7.4,
+   8.4,
+   "asked for it."
+  ],
+  [
+   8.42,
+   10.0,
+   "And it's not just driving."
+  ],
+  [
+   10.1,
+   11.7,
+   "Outrun the cops at night."
+  ],
+  [
+   11.8,
+   12.9,
+   "Slide through a snowstorm"
+  ],
+  [
+   12.9,
+   13.85,
+   "in Toronto."
+  ],
+  [
+   13.97,
+   15.08,
+   "Or drive straight into"
+  ],
+  [
+   15.08,
+   16.1,
+   "a dust devil..."
+  ],
+  [
+   16.1,
+   17.3,
+   "on Mars."
+  ],
+  [
+   17.38,
+   18.35,
+   "Real places,"
+  ],
+  [
+   18.38,
+   19.68,
+   "very bad driving."
+  ],
+  [
+   19.7,
+   20.5,
+   "And it's free,"
+  ],
+  [
+   20.5,
+   21.68,
+   "right in your browser."
+  ]
+ ],
+ "url_from": 17.35,
+ "voiceover": "/root/vo/voiceover.mp3",
+ "voice_delay": 0,
+ "music_seed": 1222,
+ "end_seconds": 3.0,
+ "animated_end_card": true,
+ "whooshes": true,
+ "booms": [
+  2.1,
+  2.75,
+  4.95,
+  7.7,
+  9.9,
+  12.6,
+  15.5,
+  20.15
+ ],
+ "sirens": [
+  [
+   8.45,
+   11.75
+  ]
+ ],
+ "tagline": "Drive anywhere on Earth."
+}

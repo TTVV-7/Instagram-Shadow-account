@@ -98,7 +98,7 @@ def caption_layer(caption, place):
     def paint(dd, shadow):
         yy = y
         if place:
-            dd.text((W // 2, yy), place.upper(), font=TAG_F, fill=shadow or ACCENT, anchor="mt")
+            dd.text((W // 2, yy), place.upper(), font=TAG_F, fill=shadow or ACCENT, anchor="mt", stroke_width=5, stroke_fill=(0, 0, 0, 255))
             yy += 72
         for ln in lines:
             dd.text((W // 2, yy), ln, font=CAP_F, fill=shadow or TEXT, anchor="mt", stroke_width=0)
@@ -227,6 +227,21 @@ def main():
             w = whoosh(sr, 0.9, rng)
             st = max(0, int((t0 - 0.45) * sr))
             fx[st:st + len(w)] += w[:len(fx) - st]
+        # "booms": [t...] a low thump and debris hiss on a crash; "sirens": [[t0, t1]...] the police
+        # siren as the game makes it (chase.js: a sawtooth swept 940 +- 340 Hz, softened).
+        for t0 in spec.get("booms", []):
+            t = np.arange(int(sr * 1.1)) / sr
+            noise = np.convolve(rng.standard_normal(len(t)), np.ones(60) / 60, "same")
+            b = np.sin(2 * np.pi * (38 * t + 14 * (1 - np.exp(-9 * t)))) * np.exp(-5 * t) + 3.2 * noise * np.exp(-4 * t)
+            st = int(t0 * sr)
+            fx[st:st + len(b)] += 1.1 * b[:max(0, len(fx) - st)]
+        for t0, t1 in spec.get("sirens", []):
+            t = np.arange(int(sr * (t1 - t0))) / sr
+            freq = 940 + 340 * (2 * np.abs(2 * ((0.32 * t + 0.1) % 1) - 1) - 1)
+            saw = 2 * ((np.cumsum(freq) / sr) % 1) - 1
+            saw = np.convolve(saw, np.ones(18) / 18, "same") * np.minimum(1, np.minimum(t / 0.15, (t1 - t0 - t) / 0.25))
+            st = int(t0 * sr)
+            fx[st:st + len(saw)] += 0.28 * saw[:max(0, len(fx) - st)]
         fxwav = OUT.rsplit(".", 1)[0] + "-fx.wav"
         with wave.open(fxwav, "wb") as f:
             f.setnchannels(1); f.setsampwidth(2); f.setframerate(sr)
