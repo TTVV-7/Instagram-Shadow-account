@@ -1,7 +1,7 @@
 # Reel · Mon Dec 21, 2026 (Vancouver) · World Drive · FORMAT B (A/B test) · Golden Gate + Seattle, then police chase, snowstorm, Mars
 Account: @printyours.ca · Format: FORMAT B, Reel 1080x1920, 24.7 s (8 cuts + 3 s end card). ElevenLabs "Luke - Upbeat Gaming Commentator" (XwoZPZxbynR76suxXMHd), eleven_v4, one take. Music seed 1222, whooshes, crash thumps and a police siren made in the edit after the game's own siren.
 Variation: "you asked" (a commenter asked for electric scooters on the Dec 18 Reel; the trail scooter is in the game). All Earth shots are City Drive, the free Earth, so "it's free" is true for what's shown.
-Status: DRAFT, sent to Tom.
+Status: NOT TO BE POSTED as is. Tom (Dec 21, 7:40 PM Vancouver) wants it redone with new clips once the new City Drive graphics are live.
 
 ## New clips (all recorded tonight; plans/ has the settings)
 - gg-sunset: Golden Gate Bridge deck at sunset, hypercar, traffic pile-up.
