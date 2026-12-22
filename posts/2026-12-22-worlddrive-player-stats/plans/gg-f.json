@@ -1,0 +1,1 @@
+{"place": [37.814, -122.4778], "name": "Golden Gate Bridge", "shots": [{"id": "gg", "at": [37.8118, -122.4774], "heading": 350, "snap": true, "ride": "pickup-truck", "time": 18.6, "seed": 21, "seconds": 4.1, "follow": 3, "keys": [[0, "down", "w"], [0, "down", "Shift"], [3.4, "down", "a"], [3.8, "up", "a"], [4.2, "tap", "Space"]], "draw": [0.2, 4.0]}]}

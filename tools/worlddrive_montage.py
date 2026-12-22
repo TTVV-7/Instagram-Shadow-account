@@ -84,8 +84,13 @@ def url_layer(y=1580):
 def caption_layer(caption, place):
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    words, lines, cur = caption.split(), [], ""
+    # A "|" in the caption breaks the line there.
+    words, lines, cur = caption.replace("|", " | ").split(), [], ""
     for w in words:
+        if w == "|":
+            lines.append(cur)
+            cur = ""
+            continue
         t = (cur + " " + w).strip()
         if d.textlength(t, font=CAP_F) <= W - 120 or not cur:
             cur = t
@@ -109,6 +114,18 @@ def caption_layer(caption, place):
     layer.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
     layer.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4)))
     paint(d, None)
+    return layer
+
+
+def counter_layer(value, label):
+    """A big stat in the caption's place (spec "counters": [{"from": s, "to": s, "count": 17000, "label": "VISITS"}])."""
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    def paint(d, fill, fill2):
+        d.text((W // 2, SAFE_TOP), f"{value:,}+", font=font(SG, 250, 700), fill=fill, anchor="mt")
+        d.text((W // 2, SAFE_TOP + 235), label, font=font(SG, 92, 700), fill=fill2, anchor="mt")
+    paint(ImageDraw.Draw(layer), (0, 0, 0, 230), (0, 0, 0, 230))
+    layer = layer.filter(ImageFilter.GaussianBlur(12))
+    paint(ImageDraw.Draw(layer), ACCENT, TEXT)
     return layer
 
 
@@ -193,6 +210,11 @@ def main():
                     if text not in subs_cache:
                         subs_cache[text] = subtitle_layer(text)
                     frame.alpha_composite(subs_cache[text])
+            for c in spec.get("counters", []):
+                if c["from"] <= now < c["to"]:
+                    # Counts up fast over "over" seconds (0.8) and lands on the round number.
+                    k = min(1.0, (now - c["from"] + 1 / FPS) / c.get("over", 0.8))
+                    frame.alpha_composite(counter_layer(round(c["count"] * (1 - (1 - k) ** 3)), c["label"]))
             if spec.get("url_from") is not None and now >= spec["url_from"]:
                 frame.alpha_composite(url_pill)
             last = frame.convert("RGB")

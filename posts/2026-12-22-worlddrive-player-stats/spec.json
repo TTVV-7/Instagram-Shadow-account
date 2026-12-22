@@ -1,0 +1,184 @@
+{
+ "cuts": [
+  {
+   "dir": "/root/st/cap/globe",
+   "clip": 0,
+   "start": 0,
+   "seconds": 3.9,
+   "place": "",
+   "caption": "EVERY LIGHT|IS REAL."
+  },
+  {
+   "dir": "/root/st/cap/globe",
+   "clip": 0,
+   "start": 3.9,
+   "seconds": 1.2,
+   "place": "",
+   "caption": "SIX WEEKS."
+  },
+  {
+   "dir": "/root/st/cap/globe",
+   "clip": 0,
+   "start": 5.1,
+   "seconds": 6.0,
+   "place": "",
+   "caption": ""
+  },
+  {
+   "dir": "/root/st/cap/globe",
+   "clip": 0,
+   "start": 11.1,
+   "seconds": 1.3,
+   "place": "",
+   "caption": "NUMBER ONE?"
+  },
+  {
+   "dir": "/root/st/cap2/ny-a",
+   "clip": 0,
+   "start": 0.1,
+   "seconds": 1.75,
+   "place": "New York \u00b7 300+ drop-ins",
+   "caption": "NUMBER ONE."
+  },
+  {
+   "dir": "/root/st/cap/dub-b",
+   "clip": 0,
+   "start": 0.5,
+   "seconds": 2.1,
+   "place": "Dublin \u00b7 150+ drop-ins",
+   "caption": "HI, DUBLIN!"
+  },
+  {
+   "dir": "/root/st/cap/moon",
+   "clip": 0,
+   "start": 0,
+   "seconds": 2.7,
+   "place": "The Moon \u00b7 1,300+ drop-ins",
+   "caption": "BEATS THEM ALL."
+  },
+  {
+   "dir": "/root/st/cap/gg",
+   "clip": 0,
+   "start": 0,
+   "seconds": 3.75,
+   "place": "Golden Gate Bridge",
+   "caption": "WHERE TO NEXT?"
+  }
+ ],
+ "counters": [
+  {
+   "from": 5.1,
+   "to": 6.95,
+   "count": 17000,
+   "label": "VISITS",
+   "over": 0.9
+  },
+  {
+   "from": 6.95,
+   "to": 8.75,
+   "count": 120,
+   "label": "COUNTRIES",
+   "over": 0.6
+  },
+  {
+   "from": 8.75,
+   "to": 11.1,
+   "count": 900,
+   "label": "HOURS DRIVEN",
+   "over": 0.7
+  }
+ ],
+ "subs": [
+  [
+   0.02,
+   1.4,
+   "Every light on this map"
+  ],
+  [
+   1.4,
+   2.4,
+   "is a place somebody"
+  ],
+  [
+   2.4,
+   3.9,
+   "dropped in to drive!"
+  ],
+  [
+   4.0,
+   5.3,
+   "In six weeks:"
+  ],
+  [
+   5.3,
+   6.95,
+   "17,000 visits,"
+  ],
+  [
+   6.95,
+   8.7,
+   "120 countries,"
+  ],
+  [
+   8.7,
+   11.1,
+   "over 900 hours of driving."
+  ],
+  [
+   11.2,
+   12.3,
+   "Number one city?"
+  ],
+  [
+   12.3,
+   13.1,
+   "New York."
+  ],
+  [
+   13.1,
+   14.0,
+   "Number two?"
+  ],
+  [
+   14.0,
+   15.1,
+   "Dublin."
+  ],
+  [
+   15.1,
+   16.05,
+   "Hi, Dublin!"
+  ],
+  [
+   16.1,
+   17.0,
+   "But the Moon"
+  ],
+  [
+   17.0,
+   18.7,
+   "beats every city on Earth."
+  ],
+  [
+   18.8,
+   20.5,
+   "So, where are you dropping in?"
+  ],
+  [
+   20.55,
+   22.45,
+   "It's free, right in your browser."
+  ]
+ ],
+ "voiceover": "/root/st/vo.mp3",
+ "voice_delay": 0.08,
+ "whooshes": true,
+ "booms": [
+  14.55
+ ],
+ "music_seed": 1223,
+ "end_seconds": 3.0,
+ "animated_end_card": true,
+ "tagline": "Drop in anywhere.",
+ "url_from": 18.8
+}
