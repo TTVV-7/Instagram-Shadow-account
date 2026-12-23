@@ -50,6 +50,7 @@ CAP_F = font(SG, 118, 700)
 TAG_F = font(SG, 50, 700)
 SUB_F = font(SG, 60, 700)
 URL_F = font(SG, 44, 700)
+NOTE_F = font(SG, 36, 600)
 
 
 def subtitle_layer(text, y=1400):
@@ -74,14 +75,14 @@ def url_layer(y=1580):
     """A small worlddrive.app pill (spec "url_from": seconds) so the site is on screen before the end card."""
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    label = "worlddrive.app"
+    label = spec.get("url", "worlddrive.app")
     tw = d.textlength(label, font=URL_F)
     d.rounded_rectangle((W // 2 - tw / 2 - 30, y - 36, W // 2 + tw / 2 + 30, y + 36), 36, fill=ACCENT)
     d.text((W // 2, y), label, font=URL_F, fill=BG, anchor="mm")
     return layer
 
 
-def caption_layer(caption, place):
+def caption_layer(caption, place, colour=None, note=""):
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     words, lines, cur = caption.split(), [], ""
@@ -101,8 +102,10 @@ def caption_layer(caption, place):
             dd.text((W // 2, yy), place.upper(), font=TAG_F, fill=shadow or ACCENT, anchor="mt", stroke_width=5, stroke_fill=(0, 0, 0, 255))
             yy += 72
         for ln in lines:
-            dd.text((W // 2, yy), ln, font=CAP_F, fill=shadow or TEXT, anchor="mt", stroke_width=0)
+            dd.text((W // 2, yy), ln, font=CAP_F, fill=shadow or colour or TEXT, anchor="mt", stroke_width=0)
             yy += 128
+        if note:
+            dd.text((W // 2, yy + 14), note, font=NOTE_F, fill=shadow or TEXT, anchor="mt", stroke_width=3, stroke_fill=(0, 0, 0, 255))
 
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     paint(ImageDraw.Draw(sh), (0, 0, 0, 235))
@@ -122,7 +125,7 @@ def end_card(last):
     d.text((W // 2, y), spec.get("tagline", "Drive anywhere on Earth — or the Moon."), font=font(SG, 56, 600), fill=TEXT, anchor="mm")
     y += 130
     pill_f = font(SG, 60, 700)
-    label = "worlddrive.app"
+    label = spec.get("url", "worlddrive.app")
     tw = d.textlength(label, font=pill_f)
     d.rounded_rectangle((W // 2 - tw / 2 - 48, y - 54, W // 2 + tw / 2 + 48, y + 54), 54, fill=ACCENT)
     d.text((W // 2, y), label, font=pill_f, fill=BG, anchor="mm")
@@ -153,16 +156,18 @@ def main():
     last, total, hits = None, 0, []
     subs_cache, url_pill = {}, url_layer()
     for cut in cuts:
-        hits.append(total / FPS)
+        # "join": true carries straight on from the cut before (only the words change): no punch-in or whoosh.
+        if not cut.get("join"):
+            hits.append(total / FPS)
         i = cut["clip"]
         # "dir": take this cut from another recording, e.g. the week's Earth bank (~/earth-bank/<date>).
         mont = os.path.expanduser(cut.get("dir", MONT))
         clip = (json.load(open(os.path.join(mont, "montage.json"))) if mont != MONT else info)["clips"][i]
         d = os.path.join(mont, f"clip-{i}")
         names = sorted(f for f in os.listdir(d) if f.endswith(".jpg"))
-        start = int(cut.get("start", TRIM) * FPS)
-        names = names[start:start + int(cut.get("seconds", CLIP_S) * FPS)]
-        cap = caption_layer(cut.get("caption", ""), cut.get("place", clip.get("place", "")))
+        start = round(cut.get("start", TRIM) * FPS)
+        names = names[start:start + round(cut.get("seconds", CLIP_S) * FPS)]
+        cap = caption_layer(cut.get("caption", ""), cut.get("place", clip.get("place", "")), cut.get("colour"), cut.get("note", ""))
         for j, n in enumerate(names):
             img = Image.open(os.path.join(d, n)).convert("RGB")
             if cut.get("crop_top"):
@@ -184,14 +189,14 @@ def main():
                 credit = img.crop((0, H - 64, W, H))
                 img = img.resize((W, H), Image.BILINEAR, box=((W - cw) / 2, top, (W + cw) / 2, top + ch))
                 img.paste(credit, (0, H - 64))
-            img = punch(img, 1 + 0.08 * max(0, 1 - j / 6))
+            img = punch(img, 1 if cut.get("join") else 1 + 0.08 * max(0, 1 - j / 6))
             frame = img.convert("RGBA")
             frame.alpha_composite(cap)
             now = total / FPS
-            for t0, t1, text in spec.get("subs", []):
+            for t0, t1, text, *at in spec.get("subs", []):  # a fourth number: how far down the screen (px)
                 if t0 <= now < t1:
                     if text not in subs_cache:
-                        subs_cache[text] = subtitle_layer(text)
+                        subs_cache[text] = subtitle_layer(text, *at)
                     frame.alpha_composite(subs_cache[text])
             if spec.get("url_from") is not None and now >= spec["url_from"]:
                 frame.alpha_composite(url_pill)

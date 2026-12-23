@@ -159,7 +159,7 @@ def end_card_frames(last, spec, font, seconds=3.5):
         a = back_out((t - 1.15) / 0.45)
         if a > 0.01:
             pulse = 1 + 0.05 * math.sin(math.pi * min(1, max(0, (t - 2.0) / 0.5)))
-            label = "worlddrive.app"
+            label = spec.get("url", "worlddrive.app")
             tw = d.textlength(label, font=pill_f)
             pw, ph = (tw + 110) * a * pulse, 112 * a * pulse
             py = 1410
@@ -171,6 +171,6 @@ def end_card_frames(last, spec, font, seconds=3.5):
                 ImageDraw.Draw(f).text((W / 2, py), label, font=fs, fill=NAVY, anchor="mm")
         a = ease_out((t - 1.45) / 0.4)
         if a > 0:
-            d.text((W / 2, 1520), "Free · in your browser", font=free_f, fill=(225, 225, 225, int(255 * a)), anchor="mm")
+            d.text((W / 2, 1520), spec.get("free_line", "Free · in your browser"), font=free_f, fill=(225, 225, 225, int(255 * a)), anchor="mm")
         f.alpha_composite(txt)
         yield f.convert("RGB")
