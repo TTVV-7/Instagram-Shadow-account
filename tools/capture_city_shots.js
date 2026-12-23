@@ -31,7 +31,7 @@ const lookAt = ( keys, t ) => {
 	page.on( 'pageerror', e => log( 'pageerror', e.message ) );
 	await page.addInitScript( () => {
 
-		try { localStorage.setItem( 'world-drive.tricks', 'on' ); } catch {}
+		try { localStorage.setItem( 'world-drive.tricks', 'on' ); localStorage.setItem( 'world-drive.gold-streets', 'off' ); } catch {}
 		let s = 12345;
 		Math.random = () => ( s = ( s * 16807 ) % 2147483647 ) / 2147483647;
 		const realRAF = window.requestAnimationFrame.bind( window ), realNow = performance.now.bind( performance );
