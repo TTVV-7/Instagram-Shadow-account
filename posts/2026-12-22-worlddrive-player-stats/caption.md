@@ -1,5 +1,5 @@
 # Reel · Tue Dec 22, 2026 · World Drive · player stats (one-off, off the A/B rotation)
-Status: DRAFT, sent to Tom. Not posted. 25.7 s, voice Luke (eleven_v4), music seed 1223.
+Status: POSTED Dec 23 ~02:25 UTC with approval. Instagram https://www.instagram.com/reel/DhRjAoaBwjs/ , YouTube https://www.youtube.com/watch?v=1lEjmT6nkeA (public at once; its description links worlddrive.app/?ref=youtube). 25.7 s, voice Luke (eleven_v4), music seed 1223.
 
 ## Numbers (D1, Dec 22 ~22:16 UTC, all rounded down)
 - 17,637 visits since Nov 8; about 926 h driven (play_world + city:play + play before Nov 13).
