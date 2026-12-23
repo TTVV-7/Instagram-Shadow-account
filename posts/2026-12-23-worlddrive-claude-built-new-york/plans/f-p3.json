@@ -1,0 +1,1 @@
+{"place": [40.7235, -73.9985], "name": "SoHo", "shots": [{"id": "p3", "at": [40.7228, -74.001], "heading": 30, "snap": true, "ride": "monster-truck", "seconds": 5.2, "follow": 1.5, "keys": [[0, "down", "w"], [0, "down", "Shift"], [1.6, "down", "d"], [2.1, "up", "d"]], "draw": [1.4, 5.2]}]}

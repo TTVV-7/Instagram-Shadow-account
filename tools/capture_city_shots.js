@@ -4,6 +4,10 @@
 // plan: { "place": [lat, lon], "name": "Seattle", "shots": [ { "id", "at": [lat, lon], "heading": deg,
 //   "snap": true (nearest street, the way along it nearest to heading), "ride", "time": hour, "weather": "snow",
 //   "seconds", "settle": s, "heat": points at the start, "follow": s (steer along the streets this long; a number of s),
+//   "path": "track.json" (a track an earlier recording left: the ride is put along it frame by frame, so an older
+//   version of the game films the very same drive, for a before and after),
+//   "cam": [ [ t, east, north, up, looking at east, north, up ] ... ] (a camera of its own, from the air say, eased
+//   between; metres from the place's middle),
 //   "draw": [ from s, to s ] (only this part is recorded), "look": [ [ t, yaw ] ... ], "keys": [ [ t, "down"|"up"|"tap", key ] ... ] } ] }
 const { chromium } = require( 'playwright' );
 const fs = require( 'fs' );
@@ -15,6 +19,14 @@ const log = ( ...a ) => console.log( new Date().toISOString().slice( 11, 19 ), .
 const HIDE = 'body>*:not(#app):not(#hud):not(#credit),#app>*:not(canvas),.dhud-cluster,.drive-hud,.drive-hint,.steer-stick,#hud>*:not(#credit){display:none!important}#credit,#credit .credit-chip{font-size:9px!important}';
 
 // The free look (the game's own drag to look): [ [ t, yaw degrees ] ... ], eased between; null = left alone.
+const camAt = ( keys, t ) => {
+
+	if ( ! keys ) return null;
+	let a = keys[ 0 ];
+	for ( const b of keys ) { if ( b[ 0 ] > t ) { const k = Math.max( 0, ( t - a[ 0 ] ) / ( b[ 0 ] - a[ 0 ] || 1 ) ); return a.slice( 1 ).map( ( v, i ) => v + ( b[ i + 1 ] - v ) * k ); } a = b; }
+	return a.slice( 1 );
+
+};
 const lookAt = ( keys, t ) => {
 
 	if ( ! keys ) return null;
@@ -60,7 +72,14 @@ const lookAt = ( keys, t ) => {
 
 		const { renderer } = window.cityDrive, draw = renderer.render.bind( renderer );
 		window.__draw = true;
-		renderer.render = ( ...a ) => { if ( window.__draw ) draw( ...a ); };
+		renderer.render = ( ...a ) => {
+
+			if ( ! window.__draw ) return;
+			const c = window.__cam, cam = window.cityDrive.camera;
+			if ( c && a[ 1 ] === cam ) { cam.position.set( - c[ 0 ], c[ 2 ], c[ 1 ] ); cam.lookAt( - c[ 3 ], c[ 5 ], c[ 4 ] ); cam.updateMatrixWorld(); window.cityDrive.sky?.dome?.position.copy( cam.position ); }
+			draw( ...a );
+
+		};
 		const { data } = window.cityDrive.city;
 		window.__en = ( [ lat, lon ] ) => [ ( lon - data.origin[ 1 ] ) * 111320 * Math.cos( data.origin[ 0 ] * Math.PI / 180 ), ( lat - data.origin[ 0 ] ) * 110574 ];
 		// The nearest street point, and the way along it nearest to `want` (degrees), as { e, n, h }.
@@ -130,17 +149,20 @@ const lookAt = ( keys, t ) => {
 		const held = new Set();
 		const press = async ( key, down ) => { if ( held.has( key ) === down ) return; down ? held.add( key ) : held.delete( key ); await page.keyboard[ down ? 'down' : 'up' ]( key ); };
 		if ( shot.heat ) await page.evaluate( p => window.cityDrive.chase.heat( p ), shot.heat );
-		const t0 = Date.now(), track = [];
+		const t0 = Date.now(), track = [], path_ = shot.path ? JSON.parse( fs.readFileSync( shot.path ) ) : null;
 		let e = 0, k = 0;
 		for ( let f = 0; f < frames; f ++ ) {
 
 			while ( e < ev.length && ev[ e ][ 0 ] * FPS <= f + 0.01 ) { const [ , kind, key ] = ev[ e ++ ]; await press( key, kind === 'down' ); }
 			const [ from, to ] = shot.draw ?? [ 0, Infinity ];
 			const draws = SCOUT ? f % SCOUT === 0 : f >= from * FPS && f < to * FPS;
-			const now = await page.evaluate( ( { follow, draws, yaw, pitch } ) => {
+			const now = await page.evaluate( ( { follow, draws, yaw, pitch, put, cam } ) => {
+
+				window.__cam = cam;
 
 				const d = window.cityDrive.driver;
 				if ( yaw !== null ) { d.look.yaw = yaw; d.look.pitch = pitch; }
+				if ( put ) Object.assign( d, { east: put.e, north: put.n, heading: put.h, course: put.h, view: put.h, speed: put.v } );
 				let steer = 0;
 				if ( follow ) {
 
@@ -160,9 +182,9 @@ const lookAt = ( keys, t ) => {
 
 				window.__draw = draws;
 				window.__cap.step( 1 / 30 );
-				return { steer, e: + d.east.toFixed( 1 ), n: + d.north.toFixed( 1 ), y: + ( d.y ?? 0 ).toFixed( 1 ), v: + d.speed.toFixed( 1 ), h: d.heading, g: d.grounded, cops: window.cityDrive.chase.cars.length, near: Math.min( 999, ...window.cityDrive.chase.cars.map( c => Math.round( Math.hypot( c.e - d.east, c.n - d.north ) ) ) ) };
+				return { steer, e: + d.east.toFixed( 2 ), n: + d.north.toFixed( 2 ), y: + ( d.y ?? 0 ).toFixed( 1 ), v: + d.speed.toFixed( 1 ), h: d.heading, g: d.grounded, cops: window.cityDrive.chase.cars.length, near: Math.min( 999, ...window.cityDrive.chase.cars.map( c => Math.round( Math.hypot( c.e - d.east, c.n - d.north ) ) ) ) };
 
-			}, { follow: f / FPS < ( shot.follow ?? 0 ), draws, yaw: lookAt( shot.look, f / FPS ), pitch: shot.pitch ?? 0 } );
+			}, { follow: f / FPS < ( shot.follow ?? 0 ), draws, yaw: lookAt( shot.look, f / FPS ), pitch: shot.pitch ?? 0, put: path_ ? path_[ Math.max( 0, Math.min( f, path_.length ) - 1 ) ] : null, cam: camAt( shot.cam, f / FPS ) } );
 			if ( f / FPS < ( shot.follow ?? 0 ) ) { await press( 'd', now.steer > 0 ); await press( 'a', now.steer < 0 ); } else if ( shot.follow && f === Math.round( shot.follow * FPS ) ) { await press( 'a', false ); await press( 'd', false ); }
 			track.push( now );
 			if ( draws ) await page.screenshot( { path: path.join( dir, `${ String( k ++ ).padStart( 5, '0' ) }.jpg` ), quality: 92, timeout: 90000 } );

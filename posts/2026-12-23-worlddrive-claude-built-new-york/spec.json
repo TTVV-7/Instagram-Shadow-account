@@ -1,0 +1,211 @@
+{
+ "cuts": [
+  {
+   "dir": "/tmp/r/fn/hook",
+   "start": 0,
+   "seconds": 3.75,
+   "caption": "CLAUDE BUILT|THIS CITY.",
+   "clip": 0,
+   "place": ""
+  },
+  {
+   "dir": "/tmp/r/fn/hook",
+   "start": 3.75,
+   "seconds": 2.65,
+   "caption": "",
+   "join": true,
+   "clip": 0,
+   "place": ""
+  },
+  {
+   "dir": "/tmp/r/fm/flat",
+   "before_dir": "/tmp/r/fb/flat",
+   "start": 0.05,
+   "seconds": 2.75,
+   "wipe": [
+    0.85,
+    0.6
+   ],
+   "labels": [
+    "BEFORE",
+    "AFTER"
+   ],
+   "place": "Claude Opus 5.6 \u00b7 Flatiron",
+   "labels_y": 560,
+   "clip": 0,
+   "caption": ""
+  },
+  {
+   "dir": "/tmp/r/fm/air",
+   "before_dir": "/tmp/r/fb/air",
+   "start": 0.05,
+   "seconds": 2.75,
+   "wipe": [
+    0.6,
+    0.6
+   ],
+   "labels": [
+    "BEFORE",
+    "AFTER"
+   ],
+   "labels_y": 660,
+   "clip": 0,
+   "place": "",
+   "caption": ""
+  },
+  {
+   "dir": "/tmp/r/fm/so2",
+   "start": 0,
+   "seconds": 2.8,
+   "place": "SoHo, version one",
+   "clip": 0,
+   "caption": ""
+  },
+  {
+   "dir": "/tmp/r/fn/so2",
+   "before_dir": "/tmp/r/fm/so2",
+   "start": 2.8,
+   "seconds": 2.45,
+   "wipe": [
+    0.75,
+    0.6
+   ],
+   "labels": [
+    "VERSION ONE",
+    "VERSION TWO"
+   ],
+   "labels_y": 560,
+   "join": true,
+   "place": "SoHo",
+   "clip": 0,
+   "caption": ""
+  },
+  {
+   "dir": "/tmp/r/fn/shop",
+   "start": 0,
+   "seconds": 1.1,
+   "caption": "SHOPFRONTS.",
+   "clip": 0,
+   "place": ""
+  },
+  {
+   "dir": "/tmp/r/fn/esc",
+   "start": 0.35,
+   "seconds": 1.05,
+   "caption": "FIRE|ESCAPES.",
+   "clip": 0,
+   "place": ""
+  },
+  {
+   "dir": "/tmp/r/fn/sub",
+   "start": 0,
+   "seconds": 1.3,
+   "caption": "SUBWAY|STAIRS.",
+   "clip": 0,
+   "place": ""
+  },
+  {
+   "dir": "/tmp/r/pn/p3",
+   "start": 0.3,
+   "seconds": 3.15,
+   "caption": "GO WRECK IT.",
+   "clip": 0,
+   "place": ""
+  }
+ ],
+ "subs": [
+  [
+   0.02,
+   2.1,
+   "Claude built this New York!"
+  ],
+  [
+   2.1,
+   3.75,
+   "I just crash into it."
+  ],
+  [
+   3.85,
+   6.7,
+   "I asked it to copy the city from online photos."
+  ],
+  [
+   6.75,
+   8.65,
+   "So Claude Opus 5.6"
+  ],
+  [
+   8.65,
+   10.3,
+   "matched over nine hundred"
+  ],
+  [
+   10.3,
+   11.95,
+   "buildings to real photos."
+  ],
+  [
+   14.8,
+   16.05,
+   "So it went back,"
+  ],
+  [
+   16.05,
+   17.2,
+   "and did the streets!"
+  ],
+  [
+   20.65,
+   21.9,
+   "Now go wreck it."
+  ],
+  [
+   21.9,
+   23.75,
+   "It's free, right in your browser."
+  ]
+ ],
+ "chats": [
+  {
+   "from": 3.95,
+   "to": 6.4,
+   "who": "ME, TO CLAUDE",
+   "text": "just use online photos and recreate cities like that",
+   "y": 850,
+   "type_seconds": 1.5
+  },
+  {
+   "from": 12.1,
+   "to": 14.65,
+   "who": "ME, TO CLAUDE",
+   "text": "it didn't look like you changed a ton",
+   "y": 850,
+   "type_seconds": 1.5
+  }
+ ],
+ "counters": [
+  {
+   "from": 9.4,
+   "to": 11.9,
+   "count": 964,
+   "plus": "",
+   "label": "MATCHED TO PHOTOS",
+   "over": 0.8
+  }
+ ],
+ "voiceover": "/tmp/r/vo.mp3",
+ "voice_delay": 0.08,
+ "whooshes": true,
+ "booms": [
+  0.75,
+  1.3,
+  21.2,
+  21.75,
+  22.5
+ ],
+ "music_seed": 1224,
+ "end_seconds": 3.0,
+ "animated_end_card": true,
+ "tagline": "Take it for a drive.",
+ "url_from": 20.7
+}

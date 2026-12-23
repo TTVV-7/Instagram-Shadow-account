@@ -11,6 +11,7 @@ spec.json:
     "end_seconds": 2.5,
     "tagline": "Drive the Moon."                end card line under WORLD DRIVE (optional)
   }
+Also: "chats" (typed chat bubbles, see chat_layer) and, in a cut, "before_dir" + "wipe" (before/after, see wipe).
 Hard cuts every few seconds, a quick punch-in at each cut, the place name small above the caption,
 the game's own stunt call-outs and map credit (already in the frames), then a short end card.
 """
@@ -120,15 +121,87 @@ def caption_layer(caption, place, colour=None, note=""):
     return layer
 
 
-def counter_layer(value, label):
+def counter_layer(value, label, plus="+"):
     """A big stat in the caption's place (spec "counters": [{"from": s, "to": s, "count": 17000, "label": "VISITS"}])."""
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     def paint(d, fill, fill2):
-        d.text((W // 2, SAFE_TOP), f"{value:,}+", font=font(SG, 250, 700), fill=fill, anchor="mt")
+        d.text((W // 2, SAFE_TOP), f"{value:,}{plus}", font=font(SG, 250, 700), fill=fill, anchor="mt")
         d.text((W // 2, SAFE_TOP + 235), label, font=font(SG, 92, 700), fill=fill2, anchor="mt")
     paint(ImageDraw.Draw(layer), (0, 0, 0, 230), (0, 0, 0, 230))
     layer = layer.filter(ImageFilter.GaussianBlur(12))
     paint(ImageDraw.Draw(layer), ACCENT, TEXT)
+    return layer
+
+
+def smooth(k):
+    k = min(1.0, max(0.0, k))
+    return k * k * (3 - 2 * k)
+
+
+def label_pill(d, x, y, text, anchor, fill, ink):
+    """A small rounded label (BEFORE / AFTER) with its left, middle or right edge at x."""
+    f = font(SG, 46, 700)
+    w = d.textlength(text, font=f) + 56
+    x0 = {"l": x, "m": x - w / 2, "r": x - w}[anchor]
+    d.rounded_rectangle((x0, y - 38, x0 + w, y + 38), 38, fill=fill)
+    d.text((x0 + w / 2, y), text, font=f, fill=ink, anchor="mm")
+
+
+def wipe(old, new, k, labels, y):
+    """Before/after of the same drive: the new picture slides in from the left over the old one.
+    Cut keys: "before_dir": the older recording, "wipe": [start, seconds] within the cut,
+    "labels": ["BEFORE", "AFTER"], "labels_y": px down the screen."""
+    x = round(W * smooth(k))
+    out = old.copy()
+    if x > 0:
+        out.paste(new.crop((0, 0, x, H)), (0, 0))
+    d = ImageDraw.Draw(out)
+    if labels:
+        # One label while one picture fills the frame; both while the line crosses.
+        if k < 1:
+            label_pill(d, W - 70, y, labels[0], "r", BG, TEXT)
+        if k > 0:
+            label_pill(d, 70, y, labels[1], "l", ACCENT, BG)
+    if 0 < x < W:
+        d.rectangle((x - 5, 0, x + 5, H), fill=TEXT)
+    return out
+
+
+CHAT_F = font(SG, 58, 600)
+CHAT_WHO_F = font(SG, 40, 700)
+
+
+def chat_layer(chat, now):
+    """A message someone really typed, shown as a chat bubble that types itself out (spec "chats":
+    [{"from": s, "to": s, "who": "ME", "text": "...", "y": 1180, "type_seconds": 1.2}]). Quote it exactly."""
+    text, y, pad = chat["text"], chat.get("y", 1150), 44
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=CHAT_F) <= W - 330 or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    lines.append(cur)
+    bw = max(d.textlength(ln, font=CHAT_F) for ln in lines) + 2 * pad
+    bh = len(lines) * 74 + 2 * pad - 12
+    x1 = W - 90
+    pop = smooth((now - chat["from"]) / 0.18)
+    y += round((1 - pop) * 60)
+    d.rounded_rectangle((x1 - bw, y, x1, y + bh), 46, fill=(255, 255, 255, 250))
+    d.polygon([(x1 - 70, y + bh - 4), (x1 - 14, y + bh + 34), (x1 - 20, y + bh - 40)], fill=(255, 255, 255, 250))
+    if chat.get("who"):
+        d.text((x1 - 10, y - 16), chat["who"], font=CHAT_WHO_F, fill=ACCENT, anchor="rb", stroke_width=5, stroke_fill=(0, 0, 0, 255))
+    left = round(len(text) * min(1.0, (now - chat["from"] - 0.1) / chat.get("type_seconds", 1.2)))
+    for k, ln in enumerate(lines):
+        if left > 0:
+            d.text((x1 - bw + pad, y + pad - 6 + k * 74), ln[:left], font=CHAT_F, fill=BG, anchor="lt")
+        left -= len(ln) + 1
+    if pop < 1:
+        layer.putalpha(layer.getchannel("A").point(lambda a: round(a * pop)))
     return layer
 
 
@@ -187,6 +260,11 @@ def main():
         cap = caption_layer(cut.get("caption", ""), cut.get("place", clip.get("place", "")), cut.get("colour"), cut.get("note", ""))
         for j, n in enumerate(names):
             img = Image.open(os.path.join(d, n)).convert("RGB")
+            if cut.get("before_dir"):
+                older = Image.open(os.path.join(os.path.expanduser(cut["before_dir"]), f"clip-{i}", n)).convert("RGB")
+                w0, w1 = cut.get("wipe", [0.8, 0.6])
+                img = wipe(older.resize((W, H), Image.LANCZOS), img.resize((W, H), Image.LANCZOS), (j / FPS - w0) / w1,
+                           cut.get("labels", ["BEFORE", "AFTER"]), cut.get("labels_y", 700))
             if cut.get("crop_top"):
                 # Trim the top (buttons the recording didn't hide) and keep 9:16, bottom (map credit) kept.
                 sw, sh = img.size
@@ -215,11 +293,14 @@ def main():
                     if text not in subs_cache:
                         subs_cache[text] = subtitle_layer(text, *at)
                     frame.alpha_composite(subs_cache[text])
+            for c in spec.get("chats", []):
+                if c["from"] <= now < c["to"]:
+                    frame.alpha_composite(chat_layer(c, now))
             for c in spec.get("counters", []):
                 if c["from"] <= now < c["to"]:
                     # Counts up fast over "over" seconds (0.8) and lands on the round number.
                     k = min(1.0, (now - c["from"] + 1 / FPS) / c.get("over", 0.8))
-                    frame.alpha_composite(counter_layer(round(c["count"] * (1 - (1 - k) ** 3)), c["label"]))
+                    frame.alpha_composite(counter_layer(round(c["count"] * (1 - (1 - k) ** 3)), c["label"], c.get("plus", "+")))
             if spec.get("url_from") is not None and now >= spec["url_from"]:
                 frame.alpha_composite(url_pill)
             last = frame.convert("RGB")
