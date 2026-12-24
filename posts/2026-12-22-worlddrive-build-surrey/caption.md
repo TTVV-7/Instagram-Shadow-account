@@ -1,6 +1,6 @@
 # World Drive Build: what's under this road (Surrey)
 
-NOT POSTED. Waits for Tom's yes and for PR 277 (the Surrey map) to be live.
+POSTED. YouTube Dec 23 2026 (watch?v=7EYTNldAYs8), TikTok justhanging99 Dec 24. Instagram: a pipes Reel, most likely this one posted by hand, was seen on @printyours.ca on Dec 24. Do not post it again.
 
 You drive over this every day. This is what's under it. 👀
 
