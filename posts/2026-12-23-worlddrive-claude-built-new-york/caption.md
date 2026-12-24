@@ -1,5 +1,5 @@
 # Reel · made Wed Dec 23, 2026 · World Drive · Claude built this New York ("how Claude made it" special, off the A/B rotation)
-Status: DRAFT, waiting for Tom. Not for Dec 23 (the Build Reel has that slot); Dec 24 or later.
+Status: POSTED Dec 24 ~4:45 PM Vancouver, approved by Tom (card, Dec 23). Instagram (AI label on) https://www.instagram.com/reel/DhWaByfvnnh/ , YouTube https://www.youtube.com/watch?v=4mOyekqPNGI (public 7:15 PM Vancouver).
 Voice Luke (eleven_v4), music seed 1224. AI label suggested: the voice is AI.
 
 ## Facts and where they come from (game repo pull requests)
