@@ -1,5 +1,5 @@
 # Reel · made Fri Dec 25, 2026 · World Drive · FORMAT A, hook 1 "home town"
-Status: POSTED Dec 25 (Vancouver), approved by Tom. Instagram (AI label on) https://www.instagram.com/reel/DhZN4HnuRzc/ , YouTube https://www.youtube.com/watch?v=FHe8Lm66moE (public 8:25 PM Vancouver).
+Status: POSTED Dec 25 (Vancouver), approved by Tom. Instagram (AI label on) https://www.instagram.com/reel/DhZN4HnuRzc/ , YouTube https://www.youtube.com/watch?v=FHe8Lm66moE (public 8:25 PM Vancouver). TikTok @justhanging99 (AI label on) https://tiktok.com/@justhanging99/video/7723472567536798977
 Astra: no (two sign-in codes expired), so only Claude's cut. Voice: Kokoro am_puck (ElevenLabs free credits used up until about Dec 31). Music seed 1225. ~15.7 s.
 Variation: new places (Vancouver Lions Gate, Las Vegas Strip, Dubai), rides monster truck / muscle car / hypercar. All City Drive (free for everyone).
 
