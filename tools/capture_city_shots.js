@@ -2,6 +2,7 @@
 // Usage: node tools/capture_city_shots.js <plan.json> <outDir> [shot,shot...]
 // env: SCOUT=n (draw only every nth frame, small: quick look), BASE, DPR=2, CSS (extra css)
 // plan: { "place": [lat, lon], "name": "Seattle", "shots": [ { "id", "at": [lat, lon], "heading": deg,
+//   "ramp": m (start this far back from the stunt ramp nearest "at", lined up; "nth" the next ones),
 //   "snap": true (nearest street, the way along it nearest to heading), "ride", "time": hour, "weather": "snow",
 //   "seconds", "settle": s, "heat": points at the start, "follow": s (steer along the streets this long; a number of s),
 //   "path": "track.json" (a track an earlier recording left: the ride is put along it frame by frame, so an older
@@ -119,9 +120,20 @@ const lookAt = ( keys, t ) => {
 		fs.mkdirSync( dir, { recursive: true } );
 		const ride = rides.includes( shot.ride ) ? shot.ride : 'monster-truck';
 		await page.evaluate( r => { document.getElementById( 'ride' ).value = r; window.cityDrive.chase.reset(); }, ride );
-		const put = await page.evaluate( ( { at, heading, snap, turn } ) => {
+		const put = await page.evaluate( ( { at, heading, snap, turn, ramp, nth } ) => {
 
 			let [ e, n ] = window.__en( at ), h = heading;
+			// "ramp": how far back (m) from the stunt ramp nearest `at` to start, lined up with it.
+			if ( ramp ) {
+
+				const spots = window.cityDrive.city.stunts.spots.filter( s => s.where !== 'pier' ).sort( ( a, b ) => Math.hypot( a.e - e, a.n - n ) - Math.hypot( b.e - e, b.n - n ) );
+				const r = spots[ nth ?? 0 ], deg = r.heading * 180 / Math.PI;
+				e = r.e - Math.sin( r.heading ) * ramp; n = r.n - Math.cos( r.heading ) * ramp;
+				window.cityDrive.driveAt( e, n, deg );
+				return { e, n, h: deg, ramp: [ r.e, r.n, r.where ], away: Math.round( Math.hypot( r.e - window.__en( at )[ 0 ], r.n - window.__en( at )[ 1 ] ) ) };
+
+			}
+
 			const s = snap ? window.__street( e, n, h ) : null;
 			if ( s ) ( { e, n, h } = s );
 			h += turn ?? 0;

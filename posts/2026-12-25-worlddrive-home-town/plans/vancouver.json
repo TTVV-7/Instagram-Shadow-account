@@ -1,0 +1,88 @@
+{
+ "place": [
+  49.3153,
+  -123.1385
+ ],
+ "name": "Vancouver",
+ "shots": [
+  {
+   "id": "l-north",
+   "at": [
+    49.3125,
+    -123.1386
+   ],
+   "heading": 345,
+   "snap": true,
+   "ride": "monster-truck",
+   "seconds": 6,
+   "follow": 6,
+   "settle": 2
+  },
+  {
+   "id": "l-mid",
+   "at": [
+    49.3153,
+    -123.1385
+   ],
+   "heading": 345,
+   "snap": true,
+   "ride": "monster-truck",
+   "seconds": 5,
+   "follow": 5,
+   "settle": 2
+  },
+  {
+   "id": "l-south",
+   "at": [
+    49.318,
+    -123.1383
+   ],
+   "heading": 165,
+   "snap": true,
+   "ride": "monster-truck",
+   "seconds": 5,
+   "follow": 5,
+   "settle": 2
+  },
+  {
+   "id": "l-jump",
+   "at": [
+    49.3153,
+    -123.1385
+   ],
+   "heading": 345,
+   "snap": true,
+   "ride": "monster-truck",
+   "seconds": 5,
+   "follow": 0,
+   "settle": 2,
+   "keys": [
+    [
+     0,
+     "down",
+     "w"
+    ],
+    [
+     0,
+     "down",
+     "Shift"
+    ],
+    [
+     1.0,
+     "down",
+     "a"
+    ],
+    [
+     1.5,
+     "up",
+     "a"
+    ],
+    [
+     2,
+     "tap",
+     "Space"
+    ]
+   ]
+  }
+ ]
+}

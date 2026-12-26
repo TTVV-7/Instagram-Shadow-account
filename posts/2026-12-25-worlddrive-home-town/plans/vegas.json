@@ -1,0 +1,178 @@
+{
+ "place": [
+  36.1129,
+  -115.1728
+ ],
+ "name": "Las Vegas",
+ "shots": [
+  {
+   "id": "sign",
+   "at": [
+    36.081,
+    -115.1728
+   ],
+   "heading": 1,
+   "snap": true,
+   "ride": "muscle-car",
+   "seconds": 5,
+   "settle": 2,
+   "follow": 5
+  },
+  {
+   "id": "paris",
+   "at": [
+    36.11,
+    -115.1728
+   ],
+   "heading": 1,
+   "snap": true,
+   "ride": "muscle-car",
+   "seconds": 5,
+   "settle": 2,
+   "keys": [
+    [
+     0,
+     "down",
+     "w"
+    ],
+    [
+     0,
+     "down",
+     "Shift"
+    ],
+    [
+     1.1,
+     "tap",
+     "Space"
+    ],
+    [
+     1.45,
+     "down",
+     "a"
+    ],
+    [
+     2.4,
+     "up",
+     "a"
+    ]
+   ]
+  },
+  {
+   "id": "bel",
+   "at": [
+    36.115,
+    -115.1728
+   ],
+   "heading": 181,
+   "snap": true,
+   "ride": "muscle-car",
+   "seconds": 5,
+   "settle": 2,
+   "keys": [
+    [
+     0,
+     "down",
+     "w"
+    ],
+    [
+     0,
+     "down",
+     "Shift"
+    ],
+    [
+     0.9,
+     "tap",
+     "Space"
+    ],
+    [
+     1.2,
+     "down",
+     "s"
+    ],
+    [
+     2.0,
+     "up",
+     "s"
+    ]
+   ]
+  },
+  {
+   "id": "jmp",
+   "at": [
+    36.1105,
+    -115.1728
+   ],
+   "heading": 1,
+   "snap": true,
+   "ride": "muscle-car",
+   "seconds": 5,
+   "settle": 2,
+   "keys": [
+    [
+     0,
+     "down",
+     "w"
+    ],
+    [
+     0,
+     "down",
+     "Shift"
+    ],
+    [
+     1.0,
+     "down",
+     "a"
+    ],
+    [
+     1.5,
+     "up",
+     "a"
+    ],
+    [
+     2,
+     "tap",
+     "Space"
+    ]
+   ]
+  },
+  {
+   "id": "ventr",
+   "at": [
+    36.1215,
+    -115.1715
+   ],
+   "heading": 1,
+   "snap": true,
+   "ride": "muscle-car",
+   "seconds": 5,
+   "settle": 2,
+   "keys": [
+    [
+     0,
+     "down",
+     "w"
+    ],
+    [
+     0,
+     "down",
+     "Shift"
+    ],
+    [
+     1.0,
+     "down",
+     "a"
+    ],
+    [
+     1.5,
+     "up",
+     "a"
+    ],
+    [
+     2,
+     "tap",
+     "Space"
+    ]
+   ]
+  }
+ ]
+}

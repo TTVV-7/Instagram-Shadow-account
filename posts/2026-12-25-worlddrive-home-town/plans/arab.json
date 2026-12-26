@@ -1,0 +1,104 @@
+{
+ "place": [
+  25.142,
+  55.187
+ ],
+ "name": "Dubai",
+ "shots": [
+  {
+   "id": "a1",
+   "at": [
+    25.1385,
+    55.1895
+   ],
+   "heading": 305,
+   "snap": true,
+   "ride": "hypercar",
+   "seconds": 5,
+   "settle": 2,
+   "follow": 5,
+   "draw": [
+    1.4,
+    5
+   ]
+  },
+  {
+   "id": "a2",
+   "at": [
+    25.1395,
+    55.1878
+   ],
+   "heading": 305,
+   "snap": true,
+   "ride": "hypercar",
+   "seconds": 5,
+   "settle": 2,
+   "keys": [
+    [
+     0,
+     "down",
+     "w"
+    ],
+    [
+     0,
+     "down",
+     "Shift"
+    ],
+    [
+     1.0,
+     "down",
+     "a"
+    ],
+    [
+     1.5,
+     "up",
+     "a"
+    ],
+    [
+     2,
+     "tap",
+     "Space"
+    ]
+   ]
+  },
+  {
+   "id": "a3",
+   "at": [
+    25.142,
+    55.185
+   ],
+   "heading": 125,
+   "snap": true,
+   "ride": "hypercar",
+   "seconds": 5,
+   "settle": 2,
+   "keys": [
+    [
+     0,
+     "down",
+     "w"
+    ],
+    [
+     0,
+     "down",
+     "Shift"
+    ],
+    [
+     1.1,
+     "tap",
+     "Space"
+    ],
+    [
+     1.45,
+     "down",
+     "a"
+    ],
+    [
+     2.4,
+     "up",
+     "a"
+    ]
+   ]
+  }
+ ]
+}

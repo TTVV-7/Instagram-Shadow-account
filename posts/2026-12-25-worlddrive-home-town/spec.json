@@ -1,0 +1,88 @@
+{
+ "cuts": [
+  {
+   "dir": "/root/r/f/van/l-jump",
+   "clip": 0,
+   "start": 0.75,
+   "seconds": 3.3,
+   "caption": "YOUR HOME|TOWN.",
+   "place": "Vancouver \u00b7 Lions Gate"
+  },
+  {
+   "dir": "/root/r/f/vegas/paris",
+   "clip": 0,
+   "start": 0.7,
+   "seconds": 3.0,
+   "caption": "FLOOR IT.",
+   "place": "Las Vegas Strip"
+  },
+  {
+   "dir": "/root/r/f/mus/m2",
+   "clip": 0,
+   "start": 0.7,
+   "seconds": 3.0,
+   "caption": "SEND IT.",
+   "place": "Museum of the Future \u00b7 Dubai"
+  },
+  {
+   "dir": "/root/r/f/arab/a1",
+   "clip": 0,
+   "start": 0.0,
+   "seconds": 2.6,
+   "caption": "OOPS.",
+   "place": "Dubai"
+  }
+ ],
+ "subs": [
+  [
+   0.05,
+   1.22,
+   "Type in your home town.",
+   1640
+  ],
+  [
+   1.25,
+   2.2,
+   "Now floor it!",
+   1640
+  ],
+  [
+   2.25,
+   3.25,
+   "Vancouver!",
+   1640
+  ],
+  [
+   3.4,
+   4.4,
+   "Las Vegas.",
+   1640
+  ],
+  [
+   6.4,
+   7.3,
+   "Dubai.",
+   1640
+  ],
+  [
+   9.35,
+   11.2,
+   "Real places, very bad driving.",
+   1640
+  ]
+ ],
+ "voiceover": "/root/r/vo/voiceover.mp3",
+ "voice_delay": 0,
+ "whooshes": true,
+ "booms": [
+  1.15,
+  4.1,
+  7.2,
+  9.32
+ ],
+ "music_seed": 1225,
+ "end_seconds": 3.8,
+ "animated_end_card": true,
+ "tagline": "Comment what you want to see next.",
+ "url_from": 9.3
+}
