@@ -1,0 +1,1 @@
+{"place": [49.3153, -123.1385], "name": "Vancouver", "shots": [{"id": "a", "at": [49.3153, -123.1385], "heading": 345, "snap": true, "ride": "monster-truck", "seconds": 12, "time": 16.5, "keys": [[0, "down", "w"], [3, "down", "Shift"], [3.6, "down", "a"], [4.0, "tap", "Space"], [5.0, "up", "a"], [5.5, "up", "Shift"]]}]}
