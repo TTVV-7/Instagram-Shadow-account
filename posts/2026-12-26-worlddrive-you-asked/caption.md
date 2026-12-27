@@ -1,5 +1,5 @@
 # Reel · made Sat Dec 26, 2026 · World Drive · FORMAT B, hook 5 "You asked"
-Status: DRAFT, sent to Tom. Post to Instagram (AI label), YouTube (+2.5 h) and TikTok @justhanging99 (Buffer, AI label) only on Tom's yes.
+Status: POSTED with Tom's yes (Dec 26 ~6:50 PM Vancouver). IG https://www.instagram.com/reel/DhbyRlmuDta/ (AI label). YouTube https://www.youtube.com/watch?v=zSmCpWcqdLI (public 8:20 PM). TikTok @justhanging99 via Buffer (AI label), post 6b306eb008ffecf39eb885c0.
 Second cut (Tom asked: ElevenLabs voice, show the key sights). Voice: ElevenLabs engine through Higgsfield, preset "Jake" (ElevenLabs credits were empty). Music seed 1226. 25.8 s. Claude's cut only.
 
 ## Clips (all recorded Dec 26; plans/ has the drives)
