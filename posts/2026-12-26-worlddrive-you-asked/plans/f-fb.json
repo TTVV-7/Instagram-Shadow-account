@@ -1,0 +1,1 @@
+{"place": [40.61394, 14.55366], "name": "Furore", "shots": [{"id": "fb", "at": [40.61394, 14.55366], "heading": 80, "snap": true, "ride": "pickup-truck", "seconds": 3.0, "settle": 2, "cam": [[0, 45, -100, 22, 58, 0, 14], [3, 55, -70, 18, 58, 0, 14]], "draw": [0.5, 3.0], "keys": [[0, "down", "w"]]}]}
