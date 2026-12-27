@@ -1,0 +1,82 @@
+{
+ "place": [
+  44.45374,
+  25.82415
+ ],
+ "name": "Bolintin-Deal",
+ "shots": [
+  {
+   "id": "c2",
+   "at": [
+    44.45372,
+    25.825
+   ],
+   "heading": 265,
+   "snap": false,
+   "ride": "pickup-truck",
+   "seconds": 4.6,
+   "settle": 2,
+   "follow": 0,
+   "keys": [
+    [
+     0,
+     "down",
+     "w"
+    ],
+    [
+     0,
+     "down",
+     "Shift"
+    ],
+    [
+     1.0,
+     "tap",
+     "Space"
+    ],
+    [
+     1.2,
+     "down",
+     "a"
+    ]
+   ],
+   "draw": [
+    0.6,
+    4.6
+   ]
+  },
+  {
+   "id": "c4",
+   "at": [
+    44.4514,
+    25.82475
+   ],
+   "heading": 5,
+   "snap": false,
+   "ride": "pickup-truck",
+   "seconds": 5,
+   "settle": 2,
+   "follow": 0,
+   "keys": [
+    [
+     0,
+     "down",
+     "w"
+    ],
+    [
+     0,
+     "down",
+     "Shift"
+    ],
+    [
+     2.0,
+     "tap",
+     "Space"
+    ]
+   ],
+   "draw": [
+    1.4,
+    5
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"place": [40.758, -73.9855], "name": "New York", "shots": [{"id": "fly", "heading": 29, "ride": "pickup-truck", "seconds": 6, "settle": 2, "follow": 0, "snap": true, "time": 15, "keys": [[0, "down", "w"], [0, "down", "Shift"], [1.0, "tap", "t"], [2.2, "up", "Shift"], [2.4, "down", "Space"], [4.4, "up", "Space"]], "at": [40.756, -73.9867], "draw": [1.2, 6]}]}

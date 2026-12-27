@@ -17,6 +17,7 @@ the game's own stunt call-outs and map credit (already in the frames), then a sh
 """
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -171,6 +172,13 @@ CHAT_F = font(SG, 58, 600)
 CHAT_WHO_F = font(SG, 40, 700)
 
 
+def emoji_image(ch, size=62):
+    f = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
+    im = Image.new("RGBA", (136, 128), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((0, 0), ch, font=f, embedded_color=True)
+    return im.crop(im.getbbox()).resize((size, size), Image.LANCZOS)
+
+
 def chat_layer(chat, now):
     """A message someone really typed, shown as a chat bubble that types itself out (spec "chats":
     [{"from": s, "to": s, "who": "ME", "text": "...", "y": 1180, "type_seconds": 1.2}]). Quote it exactly."""
@@ -198,7 +206,15 @@ def chat_layer(chat, now):
     left = round(len(text) * min(1.0, (now - chat["from"] - 0.1) / chat.get("type_seconds", 1.2)))
     for k, ln in enumerate(lines):
         if left > 0:
-            d.text((x1 - bw + pad, y + pad - 6 + k * 74), ln[:left], font=CHAT_F, fill=BG, anchor="lt")
+            tx, ty = x1 - bw + pad, y + pad - 6 + k * 74
+            for part in re.split("([\U0001F300-\U0001FAFF])", ln[:left]):
+                if re.fullmatch("[\U0001F300-\U0001FAFF]", part):
+                    em = emoji_image(part)
+                    layer.alpha_composite(em, (round(tx), round(ty - 2)))
+                    tx += em.width
+                elif part:
+                    d.text((tx, ty), part, font=CHAT_F, fill=BG, anchor="lt")
+                    tx += d.textlength(part, font=CHAT_F)
         left -= len(ln) + 1
     if pop < 1:
         layer.putalpha(layer.getchannel("A").point(lambda a: round(a * pop)))

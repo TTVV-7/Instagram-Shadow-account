@@ -65,7 +65,8 @@ const lookAt = ( keys, t ) => {
 
 	} );
 	await page.route( '**/challenges.cloudflare.com/**', r => r.fulfill( { status: 200, contentType: 'text/javascript', body: 'window.turnstile={render(){},reset(){},getResponse(){return "x"}}' } ) );
-	await page.goto( `${ BASE }/city/?pro=1&feats=all&place=${ plan.place.join( ',' ) }&name=${ encodeURIComponent( plan.name ) }${ plan.query ?? '' }` );
+	// plan.city: one of the listed cities (its own ramps and dive site), in place of plan.place.
+	await page.goto( plan.city ? `${ BASE }/city/?pro=1&feats=all&city=${ plan.city }` : `${ BASE }/city/?pro=1&feats=all&place=${ plan.place.join( ',' ) }&name=${ encodeURIComponent( plan.name ) }` );
 	await page.waitForFunction( () => window.cityDrive?.city && ! document.getElementById( 'menu' ).hidden, null, { timeout: 900000, polling: 500 } );
 	log( plan.name, 'built' );
 	await page.addStyleTag( { content: HIDE + ( process.env.CSS ?? '' ) } );
@@ -120,9 +121,9 @@ const lookAt = ( keys, t ) => {
 		fs.mkdirSync( dir, { recursive: true } );
 		const ride = rides.includes( shot.ride ) ? shot.ride : 'monster-truck';
 		await page.evaluate( r => { document.getElementById( 'ride' ).value = r; window.cityDrive.chase.reset(); }, ride );
-		const put = await page.evaluate( ( { at, heading, snap, turn, ramp, nth } ) => {
+		const put = await page.evaluate( ( { at, en, heading, snap, turn, ramp, nth } ) => {
 
-			let [ e, n ] = window.__en( at ), h = heading;
+			let [ e, n ] = en ?? window.__en( at ), h = heading;
 			// "ramp": how far back (m) from the stunt ramp nearest `at` to start, lined up with it.
 			if ( ramp ) {
 
