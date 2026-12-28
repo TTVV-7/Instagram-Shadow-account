@@ -1,0 +1,29 @@
+{
+ "place": [
+  49.2827,
+  -123.1207
+ ],
+ "name": "jump",
+ "shots": [
+  {
+   "id": "r4",
+   "ride": "muscle-car",
+   "at": [
+    49.2827,
+    -123.1207
+   ],
+   "heading": 0,
+   "ramp": 45,
+   "nth": 4,
+   "time": 18.6,
+   "seconds": 3.8,
+   "settle": 2,
+   "follow": 0,
+   "draw": [
+    1.6,
+    3.8
+   ]
+  }
+ ],
+ "city": "vancouver"
+}
