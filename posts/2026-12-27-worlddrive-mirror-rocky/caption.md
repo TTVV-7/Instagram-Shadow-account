@@ -1,5 +1,5 @@
 # Reel · made Sun Dec 27, 2026 · World Drive · "What's new from the comments" (Tom's Dec 27 format, replaces A/B), hook F (real comment)
-Status: DRAFT, sent to Tom. Claude's cut only (Astra: 2 codes expired). 27.4 s. Voice: ElevenLabs through Higgsfield, preset "Jake". Music seed 1227.
+Status: POSTED with Tom's yes (Dec 27, Vancouver). IG https://www.instagram.com/reel/Dhebg4YxdTy/ · TikTok https://tiktok.com/@justhanging99/video/7724175988917030152 · YouTube https://www.youtube.com/watch?v=2LxOwUV3JwQ (public 05:05 UTC Dec 28). Claude's cut only (Astra: 2 codes expired). 27.4 s. Voice: ElevenLabs through Higgsfield, preset "Jake". Music seed 1227.
 
 ## New clips (all recorded Dec 27 UTC 28; plans/)
 Shibuya rain at night x3 (mirrored street, rain beams, truck into a shop), Bolintin-Deal gravel x2, Vancouver car-park jump with light trails, Highway Heist, Tsawwassen BC Ferries x2.
