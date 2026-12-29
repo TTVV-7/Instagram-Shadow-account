@@ -1,0 +1,146 @@
+{
+ "cuts": [
+  {
+   "dir": "/home/user/work/f/como-f/d3",
+   "clip": 0,
+   "start": 0.0,
+   "seconds": 3.9,
+   "caption": "YOU ASKED|FOR WALLS.",
+   "place": "Lake Como \u00b7 Italy"
+  },
+  {
+   "dir": "/home/user/work/f/como-f/d1",
+   "clip": 0,
+   "start": 0.2,
+   "seconds": 2.7,
+   "caption": "VERY|STURDY.",
+   "place": "Lake Como \u00b7 Italy"
+  },
+  {
+   "dir": "/home/user/work/f/whistler-f/r1",
+   "clip": 0,
+   "start": 0.5,
+   "seconds": 4.2,
+   "caption": "SKI RUNS.",
+   "place": "Whistler \u00b7 B.C."
+  },
+  {
+   "dir": "/home/user/work/f/zaan-f/drive",
+   "clip": 0,
+   "start": 0.55,
+   "seconds": 4.45,
+   "caption": "WINDMILLS.",
+   "place": "Zaanse Schans \u00b7 Netherlands"
+  },
+  {
+   "dir": "/home/user/work/f/nye-f/w1",
+   "clip": 0,
+   "start": 0.0,
+   "seconds": 2.6,
+   "caption": "FIREWORKS.",
+   "place": "Vancouver \u00b7 New Year's Eve"
+  },
+  {
+   "dir": "/home/user/work/f/nye-f/w2",
+   "clip": 0,
+   "start": 0.0,
+   "seconds": 2.0,
+   "caption": "FIREWORKS.",
+   "place": "Vancouver \u00b7 New Year's Eve",
+   "join": false
+  }
+ ],
+ "chats": [
+  {
+   "from": 0.0,
+   "to": 3.9,
+   "who": "A COMMENT ON OUR REEL",
+   "text": "Can you also add walls like the ones from real life",
+   "y": 690,
+   "type_seconds": 0.5
+  }
+ ],
+ "subs": [
+  [
+   0.15,
+   1.75,
+   "You asked for walls.",
+   1640
+  ],
+  [
+   1.75,
+   3.6,
+   "So we added guard rails.",
+   1640
+  ],
+  [
+   4.0,
+   6.45,
+   "I tested them. Very thoroughly.",
+   1700
+  ],
+  [
+   6.75,
+   8.75,
+   "We added ski runs.",
+   1640
+  ],
+  [
+   8.75,
+   10.7,
+   "This is not a ski.",
+   1640
+  ],
+  [
+   10.95,
+   13.1,
+   "Windmills that turn.",
+   1700
+  ],
+  [
+   13.1,
+   15.2,
+   "Nobody asked. They're lovely.",
+   1700
+  ],
+  [
+   15.45,
+   17.3,
+   "And on New Year's Eve,",
+   1400
+  ],
+  [
+   17.3,
+   19.8,
+   "fireworks go off over every city.",
+   1400
+  ],
+  [
+   20.1,
+   21.9,
+   "This is worlddrive.app.",
+   1500
+  ],
+  [
+   22.0,
+   24.4,
+   "Comment what you want next.",
+   1500
+  ]
+ ],
+ "voiceover": "/home/user/work/voiceover.wav",
+ "voice_delay": 0,
+ "whooshes": true,
+ "booms": [
+  0.5,
+  4.7,
+  15.7,
+  16.8,
+  18.1
+ ],
+ "music_seed": 1228,
+ "end_seconds": 4.5,
+ "animated_end_card": true,
+ "tagline": "Comment what you want to see next.",
+ "url_from": 19.9
+}

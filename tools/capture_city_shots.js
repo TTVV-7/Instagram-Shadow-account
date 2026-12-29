@@ -66,7 +66,7 @@ const lookAt = ( keys, t ) => {
 	} );
 	await page.route( '**/challenges.cloudflare.com/**', r => r.fulfill( { status: 200, contentType: 'text/javascript', body: 'window.turnstile={render(){},reset(){},getResponse(){return "x"}}' } ) );
 	// plan.city: one of the listed cities (its own ramps and dive site), in place of plan.place.
-	await page.goto( plan.city ? `${ BASE }/city/?pro=1&feats=all&city=${ plan.city }` : `${ BASE }/city/?pro=1&feats=all&place=${ plan.place.join( ',' ) }&name=${ encodeURIComponent( plan.name ) }` );
+	await page.goto( plan.city ? `${ BASE }/city/?pro=1&feats=all&city=${ plan.city }${ plan.query ?? '' }` : `${ BASE }/city/?pro=1&feats=all&place=${ plan.place.join( ',' ) }&name=${ encodeURIComponent( plan.name ) }${ plan.query ?? '' }` );
 	await page.waitForFunction( () => window.cityDrive?.city && ! document.getElementById( 'menu' ).hidden, null, { timeout: 900000, polling: 500 } );
 	log( plan.name, 'built' );
 	await page.addStyleTag( { content: HIDE + ( process.env.CSS ?? '' ) } );

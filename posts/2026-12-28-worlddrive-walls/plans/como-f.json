@@ -1,0 +1,4 @@
+{"place":[46.012,9.2845],"name":"Varenna","shots":[
+{"id":"d3","en":[531,-2130],"heading":0,"snap":true,"ride":"monster-truck","seconds":5,"time":16.5,"keys":[[0,"down","w"],[0,"down","Shift"],[1.6,"down","a"],[2.3,"up","a"]]},
+{"id":"d1","en":[2384,-175],"heading":0,"snap":true,"ride":"monster-truck","seconds":4,"time":16.5,"keys":[[0,"down","w"],[0,"down","Shift"],[1.6,"down","a"],[2.3,"up","a"]]}
+]}
