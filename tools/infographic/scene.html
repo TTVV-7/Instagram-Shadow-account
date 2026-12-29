@@ -1,0 +1,292 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:SG;font-weight:500;src:url(render/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2)}
+@font-face{font-family:SG;font-weight:700;src:url(render/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2)}
+body{margin:0;background:#000}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+const W = 1080, H = 1920, FPS = 30;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const NAVY = '#0d1430', YEL = '#ffc930', WHITE = '#fff', INK = '#111a33', RED = '#ff5d52', MINT = '#4fe0b0';
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = k => { k = clamp(k); return k * k * (3 - 2 * k); };
+const back = k => { k = clamp(k); const c = 1.9; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+
+// ---------- media
+const cache = new Map();
+const img = src => { if (!cache.has(src)) cache.set(src, new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(src)); i.src = src; })); return cache.get(src); };
+const CUTS = [
+  { id: 'como/d3', t0: 0, t1: 3.9, start: 0 },
+  { id: 'como/d1', t0: 3.9, t1: 6.6, start: 0.2 },
+  { id: 'whistler/r1', t0: 6.6, t1: 10.8, start: 0.5 },
+  { id: 'zaan/drive', t0: 10.8, t1: 15.25, start: 0.55 },
+  { id: 'nye/w1', t0: 15.25, t1: 17.85, start: 0 },
+  { id: 'nye/w2', t0: 17.85, t1: 19.85, start: 0 },
+];
+for (const c of CUTS) c.track = await (await fetch(`f/${c.id}/track.json`)).json().catch(() => { console.log("MISSING " + c.id); return [{ me: [0, 0], v: 0, y: 0 }]; });
+const cutAt = t => CUTS.find(c => t >= c.t0 && t < c.t1) ?? CUTS.at(-1);
+async function shot(c, t) {
+  const n = Math.min(c.track.length - 1, Math.max(0, Math.round((c.start + t - c.t0) * FPS)));
+  return { im: await img(`f/${c.id}/clip-0/${String(n).padStart(5, '0')}.jpg`), p: c.track[n], n };
+}
+const logo = await img('tools/endcard/logo.png');
+
+// ---------- drawing helpers
+const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+const font = (s, w = 700) => g.font = `${w} ${s}px SG`;
+function text(s, x, y, size, { color = WHITE, align = 'left', w = 700, spacing = 0, stroke = 0 } = {}) {
+  font(size, w); g.textAlign = align; g.textBaseline = 'middle'; g.letterSpacing = `${spacing}px`;
+  if (stroke) { g.lineJoin = 'round'; g.lineWidth = stroke; g.strokeStyle = 'rgba(8,12,30,.85)'; g.strokeText(s, x, y); }
+  g.fillStyle = color; g.fillText(s, x, y); g.letterSpacing = '0px';
+}
+const width = (s, size, w = 700, spacing = 0) => { font(size, w); g.letterSpacing = `${spacing}px`; const v = g.measureText(s).width; g.letterSpacing = '0px'; return v; };
+function pop(cx, cy, k, fn) { if (k <= 0) return; g.save(); g.translate(cx, cy); const s = back(k); g.scale(s, s); g.globalAlpha *= clamp(k * 3); g.translate(-cx, -cy); fn(); g.restore(); }
+function pill(s, cx, cy, size, bg = YEL, fg = INK, k = 1) {
+  const w = width(s, size) + size * 1.3, h = size * 1.75;
+  pop(cx, cy, k, () => { g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 24; g.shadowOffsetY = 8; g.fillStyle = bg; rr(cx - w / 2, cy - h / 2, w, h, h / 2); g.fill(); g.shadowColor = 'transparent'; text(s, cx, cy + 2, size, { color: fg, align: 'center' }); });
+}
+function panel(x, y, w, h, alpha = .9) { g.save(); g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 40; g.shadowOffsetY = 14; g.fillStyle = `rgba(13,20,48,${alpha})`; rr(x, y, w, h, 34); g.fill(); g.restore(); g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 2; rr(x, y, w, h, 34); g.stroke(); }
+// A label joined to a point in the picture by a line that draws itself.
+function callout(label, ax, ay, lx, ly, k, sub) {
+  if (k <= 0) return;
+  const a = ease(k * 2), mx = lerp(ax, lx, a), my = lerp(ay, ly, a);
+  g.save(); g.lineCap = 'round';
+  g.strokeStyle = 'rgba(8,12,30,.7)'; g.lineWidth = 11; g.beginPath(); g.moveTo(ax, ay); g.lineTo(mx, my); g.stroke();
+  g.strokeStyle = YEL; g.lineWidth = 5; g.beginPath(); g.moveTo(ax, ay); g.lineTo(mx, my); g.stroke();
+  g.fillStyle = YEL; g.beginPath(); g.arc(ax, ay, 13 * back(k * 2), 0, 7); g.fill();
+  g.lineWidth = 4; g.strokeStyle = YEL; g.globalAlpha = 1 - (k * 2.2) % 1; g.beginPath(); g.arc(ax, ay, 16 + ((k * 2.2) % 1) * 34, 0, 7); g.stroke();
+  g.restore();
+  const w = Math.max(width(label, 46), sub ? width(sub, 30, 500) : 0) + 56, h = sub ? 122 : 84;
+  const x = clamp(lx - w / 2, 30, W - 30 - w);
+  pop(x + w / 2, ly, (k - .35) * 2, () => { panel(x, ly - h / 2, w, h, .94); text(label, x + w / 2, ly - (sub ? 20 : -2), 46, { align: 'center' }); if (sub) text(sub, x + w / 2, ly + 30, 30, { align: 'center', color: YEL, w: 500 }); });
+}
+function cover(im, x, y, w, h, zoom = 1, fx = .5, fy = .5) {
+  const s = Math.max(w / im.width, h / im.height) * zoom, sw = w / s, sh = h / s;
+  const sx = clamp(fx * im.width - sw / 2, 0, im.width - sw), sy = clamp(fy * im.height - sh / 2, 0, im.height - sh);
+  g.drawImage(im, sx, sy, sw, sh, x, y, w, h);
+  return p => [x + (p[0] * im.width / W - sx) * s, y + (p[1] * im.height / H - sy) * s];
+}
+function grid(t) {
+  g.fillStyle = NAVY; g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(120,150,255,.09)'; g.lineWidth = 2;
+  const o = (t * 14) % 72;
+  for (let x = o; x < W; x += 72) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (let y = o; y < H; y += 72) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+}
+// Header: the place and the headline, on every footage scene.
+function header(place, title, t, t0, dark = true) {
+  if (dark) { const gr = g.createLinearGradient(0, 0, 0, 560); gr.addColorStop(0, 'rgba(8,12,30,.82)'); gr.addColorStop(1, 'rgba(8,12,30,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, 560); }
+  const k = t0 === 0 ? 1 : ease((t - t0) / .35);
+  g.save(); g.globalAlpha = k; g.translate(0, (1 - k) * -40);
+  pill(place, W / 2, 190, 34);
+  text(title, W / 2, 300, title.length > 12 ? 100 : 120, { align: 'center', stroke: 12 });
+  g.restore();
+}
+// Where we are in the story: asked, built, tested.
+function steps(active, t) {
+  const names = ['ASKED', 'BUILT', 'TESTED'], y = 410;
+  g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 6; g.beginPath(); g.moveTo(240, y); g.lineTo(840, y); g.stroke();
+  g.strokeStyle = YEL; g.beginPath(); g.moveTo(240, y); g.lineTo(240 + 300 * clamp(active), y); g.stroke();
+  names.forEach((n, i) => {
+    const on = active >= i - .02;
+    g.fillStyle = on ? YEL : '#39436b'; g.beginPath(); g.arc(240 + i * 300, y, 24, 0, 7); g.fill();
+    if (on) text('✓', 240 + i * 300, y + 2, 30, { align: 'center', color: INK });
+    text(n, 240 + i * 300, y + 58, 30, { align: 'center', color: on ? WHITE : '#aab3d6', stroke: 6 });
+  });
+}
+function caption(s, y = 1600) {
+  if (!s) return;
+  const size = s.length > 30 ? 46 : 56, w = width(s, size) + 60;
+  g.fillStyle = 'rgba(8,12,30,.88)'; rr((W - w) / 2, y - 48, w, 96, 20); g.fill();
+  text(s, W / 2, y + 2, size, { align: 'center' });
+}
+const SUBS = [[.15, 1.75, 'You asked for walls.'], [1.75, 3.6, 'So we added guard rails.'], [4, 6.45, 'I tested them. Very thoroughly.'], [6.75, 8.75, 'We added ski runs.'], [8.75, 10.7, 'This is not a ski.'], [10.95, 13.1, 'Windmills that turn.'], [13.1, 15.2, "Nobody asked. They're lovely."], [15.45, 17.3, "And on New Year's Eve,"], [17.3, 19.8, 'fireworks go off over every city.']];
+
+// ---------- the dotted world map
+const topo = await (await fetch('render/node_modules/world-atlas/land-50m.json')).json();
+const { feature } = await import('./render/node_modules/topojson-client/src/index.js');
+const land = feature(topo, topo.objects.land);
+const off = new OffscreenCanvas(3600, 1800), o = off.getContext('2d');
+o.fillStyle = '#000';
+for (const f of land.features) for (const poly of (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates)) {
+  o.beginPath();
+  for (const ring of poly) ring.forEach(([lon, lat], i) => o[i ? 'lineTo' : 'moveTo']((lon + 180) * 10, (90 - lat) * 10));
+  o.fill('evenodd');
+}
+const px = o.getImageData(0, 0, 3600, 1800).data, dots = [];
+for (let lat = 80; lat > -58; lat -= 1.6) for (let lon = -180; lon < 180; lon += 1.6) if (px[(Math.floor((90 - lat) * 10) * 3600 + Math.floor((lon + 180) * 10)) * 4 + 3] > 120) dots.push([lon, lat]);
+const PLACES = { como: [9.28, 46.01, 'LAKE COMO', 'ITALY'], whistler: [-122.95, 50.1, 'WHISTLER', 'CANADA'], zaan: [4.82, 52.47, 'ZAANSE SCHANS', 'NETHERLANDS'], van: [-123.12, 49.28, 'VANCOUVER', 'CANADA'] };
+// A flight from one place to the next: k 0..1.
+function mapScene(from, to, k) {
+  grid(k * 3);
+  const a = PLACES[from], b = PLACES[to], e = ease(k * 1.15);
+  const far = Math.abs(a[0] - b[0]) > 40, scale = far ? lerp(16, 9, Math.sin(Math.PI * e)) : lerp(30, 24, Math.sin(Math.PI * e));
+  const clon = lerp(a[0], b[0], e), clat = lerp(a[1], b[1], e);
+  const P = (lon, lat) => [W / 2 + (lon - clon) * scale * .72, H / 2 - (lat - clat) * scale];
+  g.fillStyle = '#4a5a96';
+  for (const [lon, lat] of dots) { const [x, y] = P(lon, lat); if (x < -10 || x > W + 10 || y < -10 || y > H + 10) continue; g.beginPath(); g.arc(x, y, scale * .42, 0, 7); g.fill(); }
+  const [ax, ay] = P(a[0], a[1]), [bx, by] = P(b[0], b[1]);
+  g.strokeStyle = YEL; g.lineWidth = 8; g.setLineDash([22, 16]); g.beginPath();
+  const lift = Math.hypot(bx - ax, by - ay) * .28;
+  for (let i = 0; i <= 60 * e; i++) { const q = i / 60; const x = lerp(ax, bx, q), y = lerp(ay, by, q) - Math.sin(Math.PI * q) * lift; g[i ? 'lineTo' : 'moveTo'](x, y); }
+  g.stroke(); g.setLineDash([]);
+  for (const [x, y] of [[ax, ay], [bx, by]]) { g.fillStyle = YEL; g.beginPath(); g.arc(x, y, 18, 0, 7); g.fill(); g.fillStyle = INK; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); }
+  pill(`NEXT: ${b[2]}`, W / 2, 460, 58, YEL, INK, k * 2.5);
+  g.fillStyle = 'rgba(13,20,48,.94)'; rr(W / 2 - 240, 525, 480, 70, 20); g.fill();
+  text(`${b[1].toFixed(2)}° N   ${Math.abs(b[0]).toFixed(2)}° ${b[0] < 0 ? 'W' : 'E'}`, W / 2, 560, 40, { align: 'center', color: '#c9d2f5', w: 500 });
+}
+
+// ---------- scenes
+async function walls(t) {
+  const { im, p } = await shot(CUTS[0], t);
+  const at = cover(im, 0, 0, W, H, 1 + .04 * ease(t / 3.9));
+  header('LAKE COMO · ITALY', 'YOU ASKED.', t, 0);
+  steps(t < 1.75 ? 0 : ease((t - 1.75) / .5), t);
+  const k = ease((t - 1.6) / .4);
+  // the comment, big first, then tucked away
+  const x = lerp(90, 462, k), y = lerp(560, 520, k), s = lerp(1, .62, k);
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = WHITE; g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 40; rr(0, 0, 900, 270, 44); g.fill(); g.shadowColor = 'transparent';
+  g.fillStyle = '#c4c9d8'; g.beginPath(); g.arc(70, 66, 32, 0, 7); g.fill();
+  text('A comment on our Reel', 120, 68, 34, { color: '#6b7392', w: 500 });
+  text('“Can you also add walls like', 44, 148, 54, { color: INK });
+  text('the ones from real life”', 44, 214, 54, { color: INK });
+  g.restore();
+  if (t > 1.9) {
+    // pinned on the flying rails, followed by hand through the take
+    const K = [[1.9, 165, 805], [2.5, 190, 650], [3.1, 135, 650], [3.6, 70, 675], [3.9, 55, 700]];
+    let i = 1; while (i < K.length - 1 && t > K[i][0]) i++;
+    const a = K[i - 1], b = K[i], q = clamp((t - a[0]) / (b[0] - a[0]));
+    const [tx, ty] = at([lerp(a[1], b[1], q), lerp(a[2], b[2], q)]);
+    callout('GUARD RAILS', tx, ty, 800, 800, (t - 1.9) / 1.1, 'new this week');
+  }
+}
+async function tested(t) {
+  const c = CUTS[1], { im, p } = await shot(c, t), u = t - c.t0;
+  grid(t);
+  header('LAKE COMO · ITALY', 'CRASH TEST', t, c.t0, false);
+  steps(1 + ease((u - 1.5) / .5), t);
+  const k = back(clamp(u / .45)), cw = 960, ch = 860, x = (W - cw) / 2, y = 520;
+  g.save(); g.translate(W / 2, y + ch / 2); g.scale(lerp(1.12, 1, k), lerp(1.12, 1, k)); g.translate(-W / 2, -(y + ch / 2));
+  g.save(); rr(x, y, cw, ch, 40); g.clip(); cover(im, x, y, cw, ch, 1, .5, .62); g.restore();
+  g.strokeStyle = WHITE; g.lineWidth = 8; rr(x, y, cw, ch, 40); g.stroke(); g.restore();
+  // live numbers off the drive itself
+  panel(60, 1415, 460, 290); panel(560, 1415, 460, 290);
+  const kmh = Math.round(Math.abs(p.v) * 3.6);
+  text('TRUCK SPEED', 290, 1462, 30, { align: 'center', color: '#aab3d6' });
+  text(String(kmh), 290, 1560, 130, { align: 'center', color: YEL });
+  text('km/h', 290, 1652, 34, { align: 'center', w: 500 });
+  text('THE RAIL', 790, 1462, 30, { align: 'center', color: '#aab3d6' });
+  const bars = 10, fill = clamp((u - .2) / 1.4);
+  for (let i = 0; i < bars; i++) { g.fillStyle = i < fill * bars ? (i > 6 ? RED : MINT) : '#2a3358'; rr(600 + i * 39, 1520, 30, 80, 8); g.fill(); }
+  text(u < 1.6 ? 'TESTING…' : 'TESTED.', 790, 1652, 42, { align: 'center' });
+  pill('VERY STURDY?', 700, 1300, 56, RED, WHITE, (u - 1.7) / .35);
+}
+async function ski(t) {
+  const c = CUTS[2], { im, p, n } = await shot(c, t), u = t - c.t0;
+  const at = cover(im, 0, 0, W, H);
+  header('WHISTLER · B.C.', 'SKI RUNS.', t, c.t0);
+  const [tx, ty] = at(p.me);
+  callout(t < 8.75 ? 'SKI RUN' : 'NOT A SKI', tx, t < 8.75 ? ty + 230 : ty, 290, t < 8.75 ? 1330 : 880, t < 8.75 ? (t - 7.5) / .9 : (t - 8.8) / .8, t < 8.75 ? 'new this week' : 'it is a truck');
+  // the run's height, from the drive itself
+  const a = Math.round(c.start * FPS), ys = c.track.slice(a, a + Math.round((c.t1 - c.t0) * FPS)).map(q => q.y), lo = Math.min(...ys), hi = Math.max(...ys), m = Math.max(1, hi - lo);
+  panel(60, 1665, 960, 220);
+  text('THE DESCENT', 100, 1710, 28, { color: '#aab3d6' });
+  text(`${Math.round(Math.abs(p.y - ys[0]))} m ${p.y <= ys[0] ? 'down' : 'up'}`, 980, 1710, 36, { align: 'right', color: YEL });
+  const X = i => 100 + i / (ys.length - 1) * 880, Y = v => 1855 - (v - lo) / m * 105;
+  g.lineWidth = 6; g.strokeStyle = '#3a4676'; g.beginPath(); ys.forEach((v, i) => g[i ? 'lineTo' : 'moveTo'](X(i), Y(v))); g.stroke();
+  const now = clamp(n - a, 0, ys.length - 1);
+  g.strokeStyle = YEL; g.beginPath(); for (let i = 0; i <= now; i++) g[i ? 'lineTo' : 'moveTo'](X(i), Y(ys[i])); g.stroke();
+  g.fillStyle = WHITE; g.beginPath(); g.arc(X(now), Y(ys[now]), 14, 0, 7); g.fill();
+}
+async function mills(t) {
+  const c = CUTS[3], { im, p } = await shot(c, t), u = t - c.t0;
+  const at = cover(im, 0, 0, W, H);
+  header('ZAANSE SCHANS · NETHERLANDS', 'WINDMILLS.', t, c.t0);
+  const [tx, ty] = at(p.me);
+  if (t < 13.1) callout('YES, A BOAT', tx, ty, 300, 930, (t - 11.7) / .9);
+  else {
+    const k = (t - 13.1) / .35;
+    pop(W / 2, 640, k, () => {
+      panel(80, 470, 920, 370, .93);
+      text('WHO ASKED FOR WINDMILLS?', W / 2, 535, 44, { align: 'center' });
+      const rows = [['walls', 1, YEL], ['windmills', 0, RED]];
+      rows.forEach(([name, v, col], i) => {
+        const y = 630 + i * 110;
+        text(name, 130, y, 42, { w: 500 });
+        g.fillStyle = '#2a3358'; rr(380, y - 30, 480, 60, 14); g.fill();
+        g.fillStyle = col; rr(380, y - 30, Math.max(12, 480 * v * ease((t - 13.35) / .6)), 60, 14); g.fill();
+        text(String(v), 920, y, 56, { align: 'center', color: col });
+      });
+    });
+  }
+}
+async function fire(t) {
+  const c = cutAt(t), { im } = await shot(c, t);
+  cover(im, 0, 0, W, H, 1 + .05 * ((t - c.t0) / 2.6));
+  header('VANCOUVER · NEW YEAR’S EVE', 'FIREWORKS.', t, 15.25);
+  // a calendar page that turns to the 31st
+  const day = Math.min(31, 28 + Math.floor(clamp((t - 15.5) / .9) * 3.01));
+  pop(230, 1230, (t - 15.45) / .4, () => {
+    g.fillStyle = WHITE; rr(80, 1090, 300, 300, 34); g.fill();
+    g.fillStyle = RED; g.beginPath(); g.roundRect(80, 1090, 300, 86, [34, 34, 0, 0]); g.fill();
+    text('DEC', 230, 1136, 46, { align: 'center' });
+    text(String(day), 230, 1288, 170, { align: 'center', color: INK });
+  });
+  const cities = ['Vancouver', 'London', 'Paris', 'Tokyo', 'Sydney', 'Rio', 'Dubai', 'New York'];
+  cities.forEach((s, i) => pill(s, 560 + (i % 2) * 300, 1120 + Math.floor(i / 2) * 84, 34, 'rgba(255,255,255,.94)', INK, (t - 17.3 - i * .13) / .3));
+}
+async function end(t) {
+  const u = t - 19.85;
+  grid(t);
+  if (u < 2.0) {
+    pill('SINCE THE LAST REEL', W / 2, 360, 58, WHITE, INK, u / .3);
+    text('full list in the caption 👇', W / 2, 480, 46, { align: 'center', color: '#aab3d6', w: 500 });
+    const nodes = [['como/d3', 0.9, 'Guard rails', 290, 820], ['whistler/r1', 2.2, 'Ski runs', 790, 820], ['zaan/drive', 1.6, 'Windmills', 290, 1360], ['nye/w1', 1.6, 'Fireworks', 790, 1360]];
+    for (let i = 0; i < 4; i++) {
+      const [id, sec, name, x, y] = nodes[i], k = (u - .2 - i * .18) / .35;
+      if (k <= 0) continue;
+      g.strokeStyle = 'rgba(255,201,48,.6)'; g.lineWidth = 6; g.beginPath(); g.moveTo(W / 2, 550); g.lineTo(lerp(W / 2, x, ease(k)), lerp(550, y - 250, ease(k))); g.stroke();
+      const im = await img(`f/${id}/clip-0/${String(Math.round(sec * FPS)).padStart(5, '0')}.jpg`);
+      pop(x, y, k, () => { g.save(); rr(x - 215, y - 250, 430, 440, 36); g.clip(); cover(im, x - 215, y - 250, 430, 440); g.restore(); g.strokeStyle = WHITE; g.lineWidth = 8; rr(x - 215, y - 250, 430, 440, 36); g.stroke(); pill(name, x, y + 188, 40); });
+    }
+    caption('This is worlddrive.app.', 1720);
+  } else {
+    const v = u - 2.0;
+    pop(W / 2, 620, v / .45, () => { const w = 760, h = w * logo.height / logo.width; g.drawImage(logo, (W - w) / 2, 620 - h / 2, w, h); });
+    pill('worlddrive.app', W / 2, 960, 76, YEL, INK, (v - .2) / .35);
+    text('Free · in your browser', W / 2, 1070, 40, { align: 'center', color: '#c9d2f5', w: 500 });
+    pop(W / 2, 1350, (v - .5) / .4, () => {
+      g.fillStyle = WHITE; rr(110, 1230, 860, 240, 44); g.fill();
+      text('Comment what you want', W / 2, 1310, 56, { align: 'center', color: INK });
+      text('to see next 👇', W / 2, 1392, 56, { align: 'center', color: INK });
+    });
+  }
+}
+
+window.draw = async i => {
+  const t = i / FPS;
+  g.globalAlpha = 1; g.clearRect(0, 0, W, H);
+  if (t < 3.9) await walls(t);
+  else if (t < 6.6) await tested(t);
+  else if (t < 10.8) await ski(t);
+  else if (t < 15.25) await mills(t);
+  else if (t < 19.85) await fire(t);
+  else await end(t);
+  // map flights over the joins between places
+  for (const [at, a, b, len] of [[6.6, 'como', 'whistler', .9], [10.8, 'whistler', 'zaan', .9], [15.25, 'zaan', 'van', .8]]) {
+    const k = (t - at + .12) / len;
+    if (k > 0 && k < 1) { g.save(); g.globalAlpha = clamp(Math.min(k / .12, (1 - k) / .15)); mapScene(a, b, k); g.restore(); }
+  }
+  if (t >= 3.9 && t < 6.6) text('© OpenStreetMap and 29 model makers', W / 2, 1902, 22, { align: 'center', color: '#c9d2f5', w: 500, stroke: 4 });
+  const sub = SUBS.find(s => t >= s[0] && t < s[1]);
+  if (sub && t < 19.85) caption(sub[2], t >= 3.9 && t < 6.6 ? 1785 : (t >= 6.6 && t < 10.8) ? 1570 : 1600);
+  return cv.toDataURL('image/jpeg', .93);
+};
+await document.fonts.load('700 40px SG'); await document.fonts.load('500 40px SG');
+window.ready = true;
+</script>

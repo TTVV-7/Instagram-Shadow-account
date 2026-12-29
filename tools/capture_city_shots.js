@@ -195,7 +195,9 @@ const lookAt = ( keys, t ) => {
 
 				window.__draw = draws;
 				window.__cap.step( 1 / 30 );
-				return { steer, e: + d.east.toFixed( 2 ), n: + d.north.toFixed( 2 ), y: + ( d.y ?? 0 ).toFixed( 1 ), v: + d.speed.toFixed( 1 ), h: d.heading, g: d.grounded, cops: window.cityDrive.chase.cars.length, near: Math.min( 999, ...window.cityDrive.chase.cars.map( c => Math.round( Math.hypot( c.e - d.east, c.n - d.north ) ) ) ) };
+				const cam3 = window.cityDrive.camera, proj = ( pe, pn, pu ) => { const v = cam3.position.clone().set( - pe, pu, pn ).project( cam3 ); return [ Math.round( ( v.x + 1 ) * 540 ), Math.round( ( 1 - v.y ) * 960 ), v.z < 1 ? 1 : 0 ]; };
+				const me = proj( d.east, d.north, ( d.y ?? 0 ) + 3 );
+				return { me, steer, e: + d.east.toFixed( 2 ), n: + d.north.toFixed( 2 ), y: + ( d.y ?? 0 ).toFixed( 1 ), v: + d.speed.toFixed( 1 ), h: d.heading, g: d.grounded, cops: window.cityDrive.chase.cars.length, near: Math.min( 999, ...window.cityDrive.chase.cars.map( c => Math.round( Math.hypot( c.e - d.east, c.n - d.north ) ) ) ) };
 
 			}, { follow: f / FPS < ( shot.follow ?? 0 ), draws, yaw: lookAt( shot.look, f / FPS ), pitch: shot.pitch ?? 0, put: path_ ? path_[ Math.max( 0, Math.min( f, path_.length ) - 1 ) ] : null, cam: camAt( shot.cam, f / FPS ) } );
 			if ( f / FPS < ( shot.follow ?? 0 ) ) { await press( 'd', now.steer > 0 ); await press( 'a', now.steer < 0 ); } else if ( shot.follow && f === Math.round( shot.follow * FPS ) ) { await press( 'a', false ); await press( 'd', false ); }
