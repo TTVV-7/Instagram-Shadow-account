@@ -1,5 +1,5 @@
 # Reel · made Mon Dec 28, 2026 · World Drive · "What's new from the comments" (Tom's Dec 27 format, replaces A/B), hook F (real comment) + humour
-Status: DRAFT, sent to Tom. Claude's cut only (Astra: 2 codes, not signed in). 24.4 s. Voice: ElevenLabs through Higgsfield, preset "Jake". Music seed 1228.
+Status: POSTED with Tom's yes (Dec 28). Instagram https://www.instagram.com/reel/Dhg-wkQhInq/ ; YouTube https://www.youtube.com/watch?v=um5-CSeI28I (public 9:45 PM Vancouver) ; TikTok justhanging99 sent through Buffer (post 6b33179b87798c4a5e708e7d). Claude's cut only (Astra: 2 codes, not signed in). 24.4 s. Voice: ElevenLabs through Higgsfield, preset "Jake". Music seed 1228.
 
 ## New clips (all recorded Dec 29 UTC, live City Drive code; plans/)
 Lake Como guard rails x2 (Varenna, truck into the lake), Whistler ski run, Zaanse Schans boat and windmills, Vancouver New Year's Eve fireworks x2 (preview switch ?newyear; players see them on Dec 31).
