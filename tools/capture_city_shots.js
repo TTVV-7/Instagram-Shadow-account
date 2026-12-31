@@ -143,6 +143,8 @@ const lookAt = ( keys, t ) => {
 
 		}, shot );
 		await page.waitForFunction( () => window.cityDrive.driver.active, null, { timeout: 120000, polling: 200 } );
+		// "ground": the camera's heights are above the ground under what it looks at, not from the sea.
+		if ( shot.cam && shot.ground ) { const hs = await page.evaluate( c => c.map( k => window.cityDrive.city.heightAt( k[ 4 ], k[ 5 ] ) ), shot.cam ); shot.cam = shot.cam.map( ( k, i ) => [ k[ 0 ], k[ 1 ], k[ 2 ], k[ 3 ] + hs[ i ], k[ 4 ], k[ 5 ], k[ 6 ] + hs[ i ] ] ); }
 		await page.evaluate( ( { time, weather } ) => {
 
 			const c = window.cityDrive;

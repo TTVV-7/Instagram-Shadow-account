@@ -1,0 +1,1 @@
+{"place": [50.0815, 14.41], "name": "Prague", "shots": [{"id": "w1", "en": [1, 307], "heading": 0, "ride": "pickup-truck", "seconds": 2.2, "time": 16, "cam": [[0, 121, 230, 45, 1, 307, 0], [2.2, 110, 212, 40, 1, 307, 0]]}, {"id": "b", "en": [1, 240], "heading": 0, "ride": "monster-truck", "seconds": 5, "time": 16, "keys": [[0, "down", "w"], [0, "down", "Shift"]]}]}

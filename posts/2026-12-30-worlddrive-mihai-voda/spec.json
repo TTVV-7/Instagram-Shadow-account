@@ -1,0 +1,142 @@
+{
+ "cuts": [
+  {
+   "dir": "/home/user/work/f/mv-f/a",
+   "clip": 0,
+   "start": 0.35,
+   "seconds": 4.2,
+   "caption": "YOU ASKED FOR|MIHAI VODĂ.",
+   "place": "Mihai Vodă · Romania"
+  },
+  {
+   "dir": "/home/user/work/f/mv-f/ch",
+   "clip": 0,
+   "start": 0.0,
+   "seconds": 2.4,
+   "caption": "EVEN THE|CHURCH.",
+   "place": "Mihai Vodă · Romania"
+  },
+  {
+   "dir": "/home/user/work/f/ex-f/s13",
+   "clip": 0,
+   "start": 0.0,
+   "seconds": 4.0,
+   "caption": "EXIT SIGNS.",
+   "place": "North Vancouver · Highway 1"
+  },
+  {
+   "dir": "/home/user/work/f/pr-f/w1",
+   "clip": 0,
+   "start": 0.0,
+   "seconds": 1.6,
+   "caption": "WEIRS.",
+   "place": "Prague · Czechia"
+  },
+  {
+   "dir": "/home/user/work/f/pr-f/b",
+   "clip": 0,
+   "start": 0.2,
+   "seconds": 4.2,
+   "caption": "IT FLOATS.",
+   "place": "Prague · Czechia"
+  },
+  {
+   "dir": "/home/user/work/f/is-f/s1",
+   "clip": 0,
+   "start": 0.1,
+   "seconds": 5.3,
+   "caption": "TRAMS:|NOW DRY.",
+   "place": "Galata Bridge · Istanbul"
+  }
+ ],
+ "chats": [
+  {
+   "from": 0.0,
+   "to": 2.6,
+   "who": "A COMMENT ON OUR REEL",
+   "text": "Mihai voda | Romania",
+   "y": 690,
+   "type_seconds": 0.4
+  }
+ ],
+ "subs": [
+  [
+   0,
+   3.4,
+   "You asked for Mihai Vodă. So we built it.",
+   1660
+  ],
+  [
+   3.45,
+   4.2,
+   "Lovely fences.",
+   1660
+  ],
+  [
+   4.75,
+   6.4,
+   "Even the church.",
+   1640
+  ],
+  [
+   6.65,
+   8.8,
+   "Highway exit signs, with real numbers.",
+   1640
+  ],
+  [
+   8.8,
+   10.55,
+   "I missed mine.",
+   1640
+  ],
+  [
+   10.7,
+   12.2,
+   "Weirs now have white water.",
+   1640
+  ],
+  [
+   13.2,
+   15.2,
+   "Turns out my truck floats.",
+   1180
+  ],
+  [
+   16.5,
+   19.5,
+   "Our Istanbul trams were driving through the sea.",
+   1640
+  ],
+  [
+   19.6,
+   21.6,
+   "We've had a word.",
+   1640
+  ],
+  [
+   21.8,
+   23.9,
+   "This is worlddrive.app.",
+   1560
+  ],
+  [
+   23.9,
+   26.8,
+   "Comment what you want to see next.",
+   1560
+  ]
+ ],
+ "voiceover": "/home/user/work/voiceover.wav",
+ "voice_delay": 0,
+ "whooshes": true,
+ "booms": [
+  2.0,
+  8.3
+ ],
+ "music_seed": 1230,
+ "end_seconds": 5.2,
+ "animated_end_card": true,
+ "tagline": "Comment what you want to see next.",
+ "url_from": 21.7
+}
