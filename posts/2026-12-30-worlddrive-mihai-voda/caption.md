@@ -1,5 +1,5 @@
 # Reel · made Wed Dec 30, 2026 · World Drive · "You asked" Mihai Vodă + what's new, with humour
-Status: DRAFT, sent to Tom. Claude's cut only (Astra: 2 codes, not signed in). 26.9 s. Voice: ElevenLabs through Higgsfield, preset "Jake". Music seed 1230.
+Status: DRAFT, not posted. Tom (Dec 31): "no reel today either". Claude's cut only (Astra: 2 codes, not signed in). 26.9 s. Voice: ElevenLabs through Higgsfield, preset "Jake". Music seed 1230.
 
 ## New clips (all recorded Dec 31 UTC from the live code, 7e38ee26; plans/)
 Mihai Vodă street and fence-to-roof jump, Mihai Vodă church from the air, exit 13 sign on Highway 1 in North Vancouver, Prague weir with the castle, truck-as-boat over the weir toward Charles Bridge, trams on the Galata Bridge.
