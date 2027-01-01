@@ -12,6 +12,10 @@ Also new:
 • Bigger crashes
 • Exit signs and white water
 • Flatter hill streets, smoother roads
+• Car dealers, garages, car washes
+• Hotels, cinemas, supermarkets lit at night
+• Shop signs, schoolyards, front doors
+• Tire marks in overdrive
 
 I pick what gets built. Claude writes the code, and filmed and cut this Reel. The voice is AI.
 
